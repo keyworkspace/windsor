@@ -6,7 +6,7 @@
 <header class="header">
 <a class="logo" href="index.html">
 <img alt="Windsor" class="logo-icon" src="assets/favicon.png">
-<span class="logo-name">WINDSOR</span>
+<span class="logo-name">WINDSOR GROUP</span>
 </a>
 <nav class="desktop-nav">
 <ul class="nav-list">
@@ -61,7 +61,7 @@ Hablemos
 <footer class="footer">
 <div class="footer-logo">
 <img alt="Windsor" src="assets/favicon.png" style="width:34px; height:34px; display:block;">
-<span>WINDSOR</span>
+<span>WINDSOR GROUP</span>
 </div>
 <div class="footer-groups">
 <div class="footer-group">
