@@ -17,7 +17,9 @@
     background-size: cover; background-position: center; background-attachment: fixed; 
 }
 
-/* Contenedores por Sede (Tablas) */
+/* =========================================================
+   SECCIÓN DE TABLAS (RUTAS)
+========================================================= */
 .sede-routes-container {
     max-width: 1000px;
     margin: 0 auto;
@@ -159,21 +161,21 @@
 .schedule-table td:last-child { text-align: right; font-weight: 600; color: var(--black); }
 
 /* =========================================================
-   NUEVAS ANIMACIONES (MAPA TRIANGULAR CORREGIDO Y RESPONSIVE)
+   SECCIÓN DE MAPAS ANIMADOS
 ========================================================= */
 .map-section {
     background: var(--black);
-    padding: var(--space-section) 0;
+    padding: var(--space-section) 6vw; /* Márgenes laterales respetados */
     color: var(--white);
-    overflow: hidden; /* Previene desbordes laterales */
+    overflow: hidden; /* Evita desbordes horizontales */
 }
 
 .map-grid-wrapper {
     width: 100%;
-    max-width: 800px; /* Límite estricto para que no se estire */
+    max-width: 700px; /* Tamaño controlado para que no se estire */
     margin: 0 auto;
     position: relative;
-    aspect-ratio: 4 / 3; /* Mantiene proporción */
+    aspect-ratio: 1 / 1; /* Forzamos un cuadrado perfecto */
     background: rgba(255,255,255,0.02);
     border-radius: var(--radius);
     border: 1px solid rgba(255,255,255,0.05);
@@ -196,7 +198,7 @@
 }
 .map-line.active { stroke: rgba(255,255,255,0.3); }
 
-/* Nodos (Sedes) posicionados en % */
+/* Nodos (Sedes) */
 .map-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -205,6 +207,7 @@
     align-items: center;
     justify-content: center;
     z-index: 10;
+    pointer-events: none;
 }
 .node-dot {
     width: 24px;
@@ -217,7 +220,7 @@
 }
 .node-label {
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -225,7 +228,7 @@
     white-space: nowrap;
 }
 
-/* Coordenadas del triángulo (viewBox 0 0 100 75) */
+/* Coordenadas del triángulo (viewBox 0 0 100 100) */
 .node-guat { top: 15%; left: 50%; }
 .node-smg  { top: 85%; left: 85%; }
 .node-yam  { top: 85%; left: 15%; }
@@ -234,40 +237,57 @@
 .node-smg .node-dot { background: var(--green); box-shadow: 0 0 15px var(--green); }
 .node-yam .node-dot { background: var(--yellow); box-shadow: 0 0 15px var(--yellow); }
 
-/* Vehículos */
+/* Contenedores de vehículos */
+.vehicles-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* El contenedor no bloquea el mouse */
+}
+
+/* Vehículo (Área de hover grande) */
 .vehicle {
     position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    pointer-events: auto; /* El vehículo sí detecta el mouse */
+    transition: left 1s linear, top 1s linear;
+    cursor: pointer;
+}
+
+/* El punto visual interno */
+.vehicle-dot {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 20;
-    transition: left 1s linear, top 1s linear; /* Transición suave */
-    cursor: pointer;
 }
-.vehicle.blue { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
-.vehicle.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
-.vehicle.yellow { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+.vehicle.blue .vehicle-dot { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.vehicle.green .vehicle-dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.vehicle.yellow .vehicle-dot { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
 
-/* Tooltip de Vehículo (Z-index alto para que no lo tape nada) */
+/* Tooltip (No parpadea por el área grande del vehículo) */
 .vehicle-tooltip {
     position: absolute;
-    bottom: 150%;
+    bottom: 120%;
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     background: var(--white);
     color: var(--black);
-    padding: 12px;
+    padding: 12px 16px;
     border-radius: var(--radius-sm);
     font-family: var(--body);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
-    pointer-events: none; /* Evita que el tooltip interfiera con el mouse */
+    pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     z-index: 100;
 }
 .vehicle-tooltip::after {
@@ -285,7 +305,7 @@
     font-weight: 800;
     display: block;
     margin-bottom: 4px;
-    color: var(--blue);
+    font-size: 13px;
 }
 .vehicle:hover .vehicle-tooltip {
     opacity: 1;
@@ -293,14 +313,24 @@
     transform: translateX(-50%) translateY(0);
 }
 
+/* Reloj de simulación */
+.sim-clock-wrap {
+    text-align: center; 
+    color: var(--white); 
+    font-family: var(--sans); 
+    margin-bottom: 20px;
+}
+.sim-clock-val {
+    color: var(--green); 
+    font-weight: 800; 
+    font-size: 24px;
+}
+
 @media (max-width: 900px) {
     .routes-grid { grid-template-columns: 1fr; }
     .sede-title-wrap h2 { font-size: 24px; }
     .node-label { font-size: 9px; }
-    .map-grid-wrapper { aspect-ratio: 1 / 1; } /* Más cuadrado en móvil */
-    .node-guat { top: 15%; left: 50%; }
-    .node-smg  { top: 85%; left: 75%; }
-    .node-yam  { top: 85%; left: 25%; }
+    .node-dot { width: 16px; height: 16px; border-width: 2px; }
 }
 </style>
 </head>
@@ -363,22 +393,20 @@
 </div>
 </section>
 
-<!-- NUEVA SECCIÓN: MAPAS ANIMADOS -->
+<!-- MAPA 1: RADAR EN TIEMPO REAL -->
 <section class="map-section" id="monitoreo">
-<div class="container">
-    <div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px;">
-        <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
-        <span>RADAR EN TIEMPO REAL</span>
-    </div>
-    
-    <div class="services-heading" style="padding-bottom: 0;">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
+    <span>RADAR EN TIEMPO REAL</span>
+</div>
+<div class="container" style="max-width: 1000px; margin: 0 auto;">
+    <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
         <h2 style="color:var(--white);">Monitoreo de <span>Flota.</span></h2>
-        <p style="color:rgba(255,255,255,0.6);">Posición exacta de los micros basada en la hora de tu dispositivo. Pasa el cursor sobre los puntos para ver los detalles del viaje.</p>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Posición de los micros basada en la hora actual. Pasa el cursor sobre los puntos para ver los detalles.</p>
     </div>
 
     <div class="map-grid-wrapper" id="realtime-map">
-        <!-- SVG Líneas -->
-        <svg class="map-svg" viewBox="0 0 100 75" preserveAspectRatio="none">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
             <line x1="50" y1="15" x2="85" y2="85" class="map-line active" />
             <line x1="85" y1="85" x2="15" y2="85" class="map-line active" />
             <line x1="15" y1="85" x2="50" y2="15" class="map-line active" />
@@ -397,30 +425,29 @@
             <span class="node-label">Yamabal</span>
         </div>
 
-        <!-- Contenedor de vehículos -->
-        <div id="live-vehicles" style="position:absolute; inset:0; pointer-events:none;"></div>
+        <div id="live-vehicles" class="vehicles-container"></div>
     </div>
 </div>
 </section>
 
-<!-- MAPA 2: ANIMACIÓN INFINITA -->
+<!-- MAPA 2: SIMULACIÓN ACELERADA -->
 <section class="map-section" style="padding-top: 0;">
-<div class="container">
-    <div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px;">
-        <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">03</span>
-        <span>SIMULACIÓN DE FLUJO</span>
-    </div>
-    <div class="services-heading" style="padding-bottom: 0;">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">03</span>
+    <span>SIMULACIÓN DE FLUJO</span>
+</div>
+<div class="container" style="max-width: 1000px; margin: 0 auto;">
+    <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
         <h2 style="color:var(--white);">Ciclo de <span>Operaciones.</span></h2>
-        <p style="color:rgba(255,255,255,0.6);">Un día completo de operaciones en 30 segundos. Observa cómo fluyen las rutas entre sedes.</p>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Un día completo de operaciones en 30 segundos. Observa cómo fluyen todas las rutas de forma simultánea.</p>
     </div>
 
-    <div style="text-align: center; color: var(--white); font-family: var(--sans); margin-bottom: 20px;">
-        Hora simulada: <span id="sim-clock" style="color: var(--green); font-weight: 800; font-size: 24px;">07:00</span>
+    <div class="sim-clock-wrap">
+        Hora simulada: <span id="sim-clock" class="sim-clock-val">07:00</span>
     </div>
 
     <div class="map-grid-wrapper">
-        <svg class="map-svg" viewBox="0 0 100 75" preserveAspectRatio="none">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
             <line x1="50" y1="15" x2="85" y2="85" class="map-line active" />
             <line x1="85" y1="85" x2="15" y2="85" class="map-line active" />
             <line x1="15" y1="85" x2="50" y2="15" class="map-line active" />
@@ -439,7 +466,7 @@
             <span class="node-label">Yamabal</span>
         </div>
 
-        <div id="sim-vehicles" style="position:absolute; inset:0; pointer-events:none;"></div>
+        <div id="sim-vehicles" class="vehicles-container"></div>
     </div>
 </div>
 </section>
@@ -697,7 +724,7 @@
 <!-- SCRIPT PARA LOS MAPAS -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    // Coordenadas exactas en el viewBox 100x75
+    // Coordenadas exactas en un lienzo de 100x100
     const nodes = {
         guat: { x: 50, y: 15 },
         smg:  { x: 85, y: 85 },
@@ -750,29 +777,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==========================================
-    // 1. RADAR EN TIEMPO REAL (ANTI-PARPADEO)
+    // 1. RADAR EN TIEMPO REAL
     // ==========================================
     const liveContainer = document.getElementById('live-vehicles');
-    const activeVehicles = new Map(); // Almacena los nodos DOM activos para no recrearlos
+    const activeVehicles = new Map(); 
 
     function updateLiveRadar() {
         const now = new Date();
-        // Para probar en una hora específica:
-        // now.setHours(8, 20, 0); 
+        // now.setHours(8, 20, 0); // Para probar una hora específica
         const currentHour = now.getHours();
         const currentMinute = now.getMinutes();
         const nowInMinutes = currentHour * 60 + currentMinute;
 
         const currentlyActiveKeys = new Set();
 
-        // Si estamos en horario operativo
-        if (nowInMinutes >= 420 && nowInMinutes <= 1020) { // 7:00 AM a 5:00 PM (margen extra)
+        if (nowInMinutes >= 420 && nowInMinutes <= 1020) { // 7:00 AM a 5:00 PM
             for (let h = 7; h <= currentHour; h++) {
                 const depMin = h * 60;
-                
                 routes.forEach(route => {
                     const arrivalMin = depMin + route.duration;
-                    
                     if (nowInMinutes >= depMin && nowInMinutes <= arrivalMin) {
                         const key = `${h}-${route.id}`;
                         currentlyActiveKeys.add(key);
@@ -782,10 +805,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         let el = activeVehicles.get(key);
                         if (!el) {
-                            // Crear solo si no existe
                             el = document.createElement('div');
                             el.className = `vehicle ${route.color}`;
-                            el.style.pointerEvents = 'auto'; // Permite el hover
                             
                             const tooltip = `
                                 <div class="vehicle-tooltip">
@@ -795,12 +816,11 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <div>Llegada: ${formatTime(arrivalMin)}</div>
                                 </div>
                             `;
-                            el.innerHTML = tooltip;
+                            el.innerHTML = `<div class="vehicle-dot"></div>${tooltip}`;
                             liveContainer.appendChild(el);
                             activeVehicles.set(key, el);
                         }
                         
-                        // Actualizar posición
                         el.style.left = `${pos.x}%`;
                         el.style.top = `${pos.y}%`;
                     }
@@ -808,7 +828,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Limpiar vehículos que ya llegaron o salieron de horario
         activeVehicles.forEach((el, key) => {
             if (!currentlyActiveKeys.has(key)) {
                 el.remove();
@@ -825,14 +844,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     const simContainer = document.getElementById('sim-vehicles');
     const simClock = document.getElementById('sim-clock');
-    const simVehicles = new Map(); // Para no recrear DOM en simulación tampoco
+    const simVehicles = new Map(); 
     
     let simTime = 420; // 7:00 AM
 
     function updateSimulation() {
-        simTime += 1.5; // Velocidad de simulación
+        simTime += 1; // 1 minuto simulado por ciclo de animación
         
-        if (simTime > 1020) simTime = 420; // Loop
+        if (simTime > 1020) simTime = 420; // Loop a las 5:00 PM
 
         const h = Math.floor(simTime / 60);
         const m = Math.floor(simTime % 60);
@@ -854,6 +873,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (!el) {
                         el = document.createElement('div');
                         el.className = `vehicle ${route.color}`;
+                        el.innerHTML = `<div class="vehicle-dot"></div>`;
                         simContainer.appendChild(el);
                         simVehicles.set(key, el);
                     }
