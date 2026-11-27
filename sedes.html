@@ -12,56 +12,87 @@
 <link href="styles.css" rel="stylesheet">
 <style>
 /* Estilos específicos para el Mapa de Sedes */
-.map-container {
+.map-wrapper {
     width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: 900px;
+    margin: 40px auto 0;
     position: relative;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    background: var(--black);
-    border: 1px solid var(--line);
+    padding: 20px;
 }
+
+.map-container {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    /* Quitamos el fondo negro para que el mapa respire */
+    background: transparent;
+}
+
 .map-image {
     width: 100%;
     height: auto;
     display: block;
-    opacity: 0.6;
-    filter: grayscale(100%) contrast(1.2);
+    /* Ajustamos el filtro para que el mapa se vea elegante y se integre al fondo */
+    filter: grayscale(100%) contrast(1.2) opacity(0.8);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
 }
+
 /* Pines del mapa */
 .map-pin {
     position: absolute;
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     background: var(--green);
-    border: 4px solid var(--black);
+    border: 4px solid var(--white);
     border-radius: 50%;
     transform: translate(-50%, -50%);
     cursor: pointer;
-    box-shadow: 0 0 0 4px rgba(50, 217, 122, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+/* Efecto de pulso en el pin */
+.map-pin::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: pinPulse 2s infinite;
+    z-index: -1;
+}
+
+@keyframes pinPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
 .map-pin:hover {
-    transform: translate(-50%, -50%) scale(1.3);
-    box-shadow: 0 0 0 8px rgba(50, 217, 122, 0.5);
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    z-index: 20;
 }
-.map-pin.blue { background: var(--blue); box-shadow: 0 0 0 4px rgba(5, 131, 242, 0.3); }
-.map-pin.blue:hover { box-shadow: 0 0 0 8px rgba(5, 131, 242, 0.5); }
+
+.map-pin.blue { background: var(--blue); }
 
 /* Tooltip de los pines */
 .map-pin::after {
     content: attr(data-title);
     position: absolute;
-    bottom: 100%;
+    bottom: 140%;
     left: 50%;
-    transform: translateX(-50%) translateY(-10px);
-    background: var(--white);
-    color: var(--black);
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
+    transform: translateX(-50%) translateY(10px);
+    background: var(--black);
+    color: var(--white);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
     font-family: var(--sans);
     font-size: 11px;
     font-weight: 700;
@@ -69,11 +100,12 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
+
 .map-pin:hover::after {
     opacity: 1;
-    transform: translateX(-50%) translateY(-5px);
+    transform: translateX(-50%) translateY(0);
 }
 
 /* Tarjetas de Sedes */
@@ -91,6 +123,12 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.sede-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: var(--blue);
 }
 .sede-header {
     padding: 30px;
@@ -167,6 +205,8 @@
 @media (max-width: 800px) {
     .sedes-grid { grid-template-columns: 1fr; }
     .map-pin::after { display: none; } /* Desactivar tooltip en móvil */
+    .map-pin { width: 20px; height: 20px; border-width: 3px; }
+    .map-wrapper { padding: 0; }
 }
 </style>
 </head>
@@ -230,21 +270,23 @@
 </section>
 
 <!-- MAPA INTERACTIVO -->
-<section class="section" id="mapa" style="background:var(--cream);">
+<section class="section" id="mapa" style="background:var(--cream); padding-top: var(--space-section);">
 <div class="section-meta">
     <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
     <span>UBICACIÓN GEOGRÁFICA</span>
 </div>
-<div class="container" style="padding-top: 40px;">
-    <div class="map-container" data-reveal="">
-        <!-- Nota: Reemplaza 'assets/el-salvador-map.png' por una imagen del mapa de El Salvador en blanco y negro -->
-        <img src="assets/el-salvador-map.png" alt="Mapa de El Salvador" class="map-image">
-        
-        <!-- Pin Guatajiagua (Morazán) -->
-        <div class="map-pin blue" style="top: 45%; left: 65%;" data-title="Colecturía Windsor (Guatajiagua)"></div>
-        
-        <!-- Pin San Miguel -->
-        <div class="map-pin" style="top: 60%; left: 75%;" data-title="Windsor Print (San Miguel)"></div>
+<div class="container">
+    <!-- Envolvemos el mapa en un contenedor más limpio -->
+    <div class="map-wrapper" data-reveal="">
+        <div class="map-container">
+            <img src="assets/el-salvador-map.png" alt="Mapa de El Salvador" class="map-image">
+            
+            <!-- Pin Guatajiagua (Morazán) -->
+            <div class="map-pin blue" style="top: 50%; left: 68%;" data-title="Colecturía Windsor (Guatajiagua)"></div>
+            
+            <!-- Pin San Miguel -->
+            <div class="map-pin" style="top: 63%; left: 78%;" data-title="Windsor Print (San Miguel)"></div>
+        </div>
     </div>
     <p style="text-align: center; font-family: var(--sans); font-size: 11px; margin-top: 20px; color: var(--grey-dark);">
         * Pasa el cursor sobre los puntos para ver los nombres de las sedes.
@@ -283,7 +325,8 @@
         <!-- Sede 2: Windsor Print -->
         <div class="sede-card" data-reveal="">
             <div class="sede-header">
-                <span class="sede-tag">Sede Operativa</span>
+                <!-- CAMBIADO A SEDE SAN MIGUEL -->
+                <span class="sede-tag">Sede San Miguel</span>
                 <h3>Windsor Print</h3>
             </div>
             <div class="sede-body">
