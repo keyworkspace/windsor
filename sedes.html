@@ -3,121 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Windsor · Nuestras Sedes</title>
-<meta content="Conoce nuestras ubicaciones físicas: Colecturía en Morazán, Windsor Print en San Miguel y el Centro de Distribución en Yamabal." name="description">
+<title>Windsor · Movilidad y Transporte</title>
+<meta content="Información sobre el sistema de transporte gratuito de Windsor entre sus sedes en Morazán y San Miguel." name="description">
 <link href="assets/favicon.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
 <style>
-/* Estilos específicos para las Sedes */
-.sedes-grid {
+/* Estilos específicos para Movilidad */
+.hero-bg-movilidad { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/tech.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+
+/* Grid de Rutas */
+.routes-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     max-width: var(--max-width);
     margin: 40px auto 0;
 }
-.sede-card {
+
+.route-card {
     background: var(--white);
-    border-radius: var(--radius);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.sede-card:hover {
+
+.route-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(0,0,0,0.08);
     border-color: var(--blue);
 }
-.sede-header {
-    padding: 30px;
+
+.route-card-header {
+    padding: 24px 30px;
+    background: var(--cream);
     border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.sede-header h3 {
+
+.route-card-header h3 {
     font-family: var(--sans);
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 800;
-    margin-bottom: 10px;
-    letter-spacing: -0.03em;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--black);
 }
-.sede-tag {
-    display: inline-block;
+
+.badge-direct {
     font-family: var(--sans);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: var(--radius-pill);
     background: rgba(50, 217, 122, 0.15);
     color: var(--green-dark);
-    margin-bottom: 15px;
 }
-.sede-tag.blue { background: rgba(5, 131, 242, 0.15); color: var(--blue-dark); }
-.sede-tag.yellow { background: rgba(242, 172, 41, 0.15); color: var(--yellow); }
+.badge-stop {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(242, 172, 41, 0.15);
+    color: var(--yellow);
+}
 
-.sede-body {
+.route-card-body {
     padding: 30px;
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
-.sede-body p {
+
+.route-path {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.route-path .city {
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.route-path .arrow {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    position: relative;
+}
+
+.route-path .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid var(--line);
+}
+
+.route-path .arrow.direct {
+    background: var(--blue);
+}
+.route-path .arrow.direct::after {
+    border-left-color: var(--blue);
+}
+.route-path .arrow.stop {
+    background: repeating-linear-gradient(90deg, var(--line), var(--line) 4px, transparent 4px, transparent 8px);
+    border: none;
+}
+.route-path .arrow.stop::after {
+    border-left-color: var(--line);
+}
+
+.route-schedule {
+    list-style: none;
+    margin-top: auto;
+    border-top: 1px solid var(--cream);
+    padding-top: 20px;
+}
+
+.route-schedule li {
+    display: flex;
+    justify-content: space-between;
     font-family: var(--body);
     font-size: 14px;
-    color: #555;
-    line-height: 1.7;
-    margin-bottom: 20px;
+    padding: 8px 0;
+    color: #444;
 }
-.sede-info {
-    list-style: none;
-    margin-bottom: 20px;
-}
-.sede-info li {
-    font-family: var(--body);
-    font-size: 13px;
-    color: var(--black);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-.sede-info li strong {
-    font-weight: 600;
-    min-width: 70px;
-    display: inline-block;
-}
-.sede-footer {
-    padding: 20px 30px;
-    background: var(--cream);
-    border-top: 1px solid var(--line);
-}
-.sede-footer a {
+
+.route-schedule li strong {
     font-family: var(--sans);
-    font-size: 10px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--blue);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    transition: gap 0.3s ease;
-}
-.sede-footer a:hover { gap: 15px; }
-
-/* Ajuste del fondo del Hero para esta página */
-.hero-bg-sedes { 
-    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/caminando.png'); 
-    background-size: cover; 
-    background-position: center; 
-    background-attachment: fixed; 
+    color: var(--black);
 }
 
-@media (max-width: 1000px) {
-    .sedes-grid { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+    .routes-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -136,18 +179,18 @@
 <main>
 
 <!-- HERO -->
-<section class="hero hero-bg-sedes">
+<section class="hero hero-bg-movilidad">
 <div class="hero-noise"></div>
 <div class="hero-topline">
-    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / SEDES</span>
-    <span style="display: flex; align-items: center; gap: 10px;">EL SALVADOR</span>
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / MOVILIDAD</span>
+    <span style="display: flex; align-items: center; gap: 10px;">TRANSPORTE</span>
 </div>
 <div class="hero-content">
-<h1>Nuestras <em>raíces.</em></h1>
+<h1>Conectividad <em>total.</em></h1>
 <div class="hero-bottom">
-<p>Operamos desde el oriente de El Salvador. Tres sedes físicas que combinan la precisión técnica, la gestión administrativa y la logística territorial.</p>
-<a class="circle-button" href="#sedes">
-    <span>Explorar</span>
+<p>Para nosotros, la distancia no es un obstáculo. Contamos con un sistema de transporte propio y gratuito para colaboradores y clientes entre todas nuestras sedes.</p>
+<a class="circle-button" href="#rutas">
+    <span>Ver Rutas</span>
     <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
 </a>
 </div>
@@ -156,106 +199,191 @@
 <div class="marquee-track">
     <!-- BLOQUE 1 -->
     <div class="marquee-content">
-        <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
     </div>
     <!-- BLOQUE 2 (DUPLICADO) -->
     <div class="marquee-content">
-        <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
     </div>
 </div>
 </div>
 </section>
 
-<!-- TARJETAS DE SEDES -->
-<section class="section" id="sedes" style="background:var(--cream);">
+<!-- SISTEMA DE RUTAS -->
+<section class="section" id="rutas" style="background:var(--cream);">
 <div class="section-meta">
     <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
-    <span>NUESTRAS UBICACIONES</span>
+    <span>EL SISTEMA DE TRANSPORTE</span>
 </div>
 <div class="container">
-    <div class="sedes-grid">
-        
-        <!-- Sede 1: Colecturía -->
-        <div class="sede-card" data-reveal="">
-            <div class="sede-header">
-                <span class="sede-tag blue">Sede Central</span>
-                <h3>Colecturía Windsor</h3>
-            </div>
-            <div class="sede-body">
-                <p>Nuestro centro de operaciones y gestión administrativa. Aquí se coordinan los proyectos estratégicos, la curaduría de talento y las relaciones públicas de la firma.</p>
-                <ul class="sede-info">
-                    <li><strong>Ubicación:</strong> Guatajiagua, Morazán.</li>
-                    <li><strong>Función:</strong> Dirección, Estrategia y Atención al Cliente.</li>
-                    <li><strong>Horario:</strong> L-V, 8:00 AM - 5:00 PM.</li>
-                </ul>
-            </div>
-            <div class="sede-footer">
-                <a href="contacto.html">Agendar Visita <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-black" alt="" style="width: 14px;"></span></a>
-            </div>
-        </div>
+<div class="services-heading" style="padding-top:40px; padding-bottom: 0;">
+<h2>Red de conexiones <span>sin costo.</span></h2>
+<p>Nuestra flota interna conecta los puntos neurálgicos de la empresa. Contamos con salidas simultáneas y rutas cruzadas para garantizar que siempre haya una unidad disponible.</p>
+</div>
 
-        <!-- Sede 2: Windsor Print -->
-        <div class="sede-card" data-reveal="">
-            <div class="sede-header">
-                <span class="sede-tag">Sede San Miguel</span>
-                <h3>Windsor Print</h3>
-            </div>
-            <div class="sede-body">
-                <p>Nuestro brazo de producción y materialización física. Equipada con tecnología de impresión de alta precisión para materializar la identidad visual de nuestros clientes.</p>
-                <ul class="sede-info">
-                    <li><strong>Ubicación:</strong> San Miguel, San Miguel.</li>
-                    <li><strong>Función:</strong> Producción, Impresión y Desarrollo.</li>
-                    <li><strong>Horario:</strong> L-V, 8:00 AM - 6:00 PM.</li>
-                </ul>
-            </div>
-            <div class="sede-footer">
-                <a href="contacto.html">Solicitar Producción <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-black" alt="" style="width: 14px;"></span></a>
-            </div>
+<div class="routes-grid">
+    
+    <!-- RUTA 1: Yamabal -> San Miguel -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Yamabal</h3>
+            <span class="badge-direct">Directo</span>
         </div>
-
-        <!-- Sede 3: Centro de Distribución -->
-        <div class="sede-card" data-reveal="">
-            <div class="sede-header">
-                <span class="sede-tag yellow">SEDE YAMABAL</span>
-                <h3>Centro de Distribución</h3>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Yamabal</span>
+                <div class="arrow direct"></div>
+                <span class="city">San Miguel</span>
             </div>
-            <div class="sede-body">
-                <p>Nuestro nodo logístico y de almacenamiento. Desde aquí se gestionan los inventarios de material impreso, equipos y la distribución de proyectos a nivel nacional.</p>
-                <ul class="sede-info">
-                    <li><strong>Ubicación:</strong> Yamabal, Morazán.</li>
-                    <li><strong>Función:</strong> Almacenamiento, Logística y Despacho.</li>
-                    <li><strong>Horario:</strong> L-V, 8:00 AM - 5:00 PM.</li>
-                </ul>
-            </div>
-            <div class="sede-footer">
-                <a href="contacto.html">Coordinar Envío <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-black" alt="" style="width: 14px;"></span></a>
-            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>40 min</strong></li>
+            </ul>
         </div>
-
     </div>
+
+    <!-- RUTA 2: Guatajiagua -> San Miguel -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Guatajiagua</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Guatajiagua</span>
+                <div class="arrow direct"></div>
+                <span class="city">San Miguel</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>45 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 3: San Miguel -> Yamabal -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (1)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow direct"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>05:00 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>40 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 4: San Miguel -> Guatajiagua -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (2)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow direct"></div>
+                <span class="city">Guatajiagua</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>05:00 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>45 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 5: San Miguel -> Guatajiagua -> Yamabal (Con parada) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (3)</h3>
+            <span class="badge-stop">Con Parada</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow stop"></div>
+                <span class="city">Guatajiagua</span>
+                <div class="arrow stop"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>04:30 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>1h 15m</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 6: Yamabal -> San Miguel -> Guatajiagua (Con parada) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Yamabal (Retorno)</h3>
+            <span class="badge-stop">Con Parada</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Yamabal</span>
+                <div class="arrow stop"></div>
+                <span class="city">San Miguel</span>
+                <div class="arrow stop"></div>
+                <span class="city">Guatajiagua</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>04:30 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>1h 15m</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 7: Guatajiagua -> Yamabal (Ruta corta) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Guatajiagua (2)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Guatajiagua</span>
+                <div class="arrow direct"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>30 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+</div>
 </div>
 </section>
 
 <!-- CTA FINAL -->
 <section class="cide-link section">
 <div class="container">
-<h2><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> ¿Necesitás visitarnos? <span>Estamos cerca.</span></h2>
-<p>Si necesitás entregar documentación física, coordinar una reunión presencial o supervisar una producción, agendá tu visita con antelación.</p>
-<a class="hook-button" href="contacto.html">Contactar Sede <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-sm icon-white" alt=""></span></a>
+<h2><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> ¿Necesitás coordinar transporte? <span>Contactá a logística.</span></h2>
+<p>Si sos cliente y necesitás transporte para una visita a nuestras sedes, o si sos colaborador y tenés dudas sobre las rutas, escribinos.</p>
+<a class="hook-button" href="contacto.html">Solicitar Transporte <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-sm icon-white" alt=""></span></a>
 </div>
 </section>
 
