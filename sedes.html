@@ -4,115 +4,18 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Windsor · Nuestras Sedes</title>
-<meta content="Conoce nuestras ubicaciones físicas: Colecturía en Guatajiagua, Morazán y Windsor Print en San Miguel." name="description">
+<meta content="Conoce nuestras ubicaciones físicas: Colecturía en Morazán, Windsor Print en San Miguel y el Centro de Distribución en Yamabal." name="description">
 <link href="assets/favicon.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
 <style>
-/* Estilos específicos para el Mapa de Sedes */
-.map-wrapper {
-    width: 100%;
-    max-width: 900px;
-    margin: 40px auto 0;
-    position: relative;
-    padding: 20px;
-}
-
-.map-container {
-    position: relative;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    /* Quitamos el fondo negro para que el mapa respire */
-    background: transparent;
-}
-
-.map-image {
-    width: 100%;
-    height: auto;
-    display: block;
-    /* Ajustamos el filtro para que el mapa se vea elegante y se integre al fondo */
-    filter: grayscale(100%) contrast(1.2) opacity(0.8);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-}
-
-/* Pines del mapa */
-.map-pin {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    background: var(--green);
-    border: 4px solid var(--white);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Efecto de pulso en el pin */
-.map-pin::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: inherit;
-    border-radius: 50%;
-    opacity: 0.6;
-    animation: pinPulse 2s infinite;
-    z-index: -1;
-}
-
-@keyframes pinPulse {
-    0% { transform: scale(1); opacity: 0.6; }
-    100% { transform: scale(2.5); opacity: 0; }
-}
-
-.map-pin:hover {
-    transform: translate(-50%, -50%) scale(1.2);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
-    z-index: 20;
-}
-
-.map-pin.blue { background: var(--blue); }
-
-/* Tooltip de los pines */
-.map-pin::after {
-    content: attr(data-title);
-    position: absolute;
-    bottom: 140%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: var(--black);
-    color: var(--white);
-    padding: 8px 14px;
-    border-radius: var(--radius-pill);
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-
-.map-pin:hover::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Tarjetas de Sedes */
+/* Estilos específicos para las Sedes */
 .sedes-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
     max-width: var(--max-width);
     margin: 40px auto 0;
 }
@@ -123,7 +26,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 .sede-card:hover {
     transform: translateY(-5px);
@@ -136,7 +39,7 @@
 }
 .sede-header h3 {
     font-family: var(--sans);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
     margin-bottom: 10px;
     letter-spacing: -0.03em;
@@ -144,7 +47,7 @@
 .sede-tag {
     display: inline-block;
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -155,24 +58,26 @@
     margin-bottom: 15px;
 }
 .sede-tag.blue { background: rgba(5, 131, 242, 0.15); color: var(--blue-dark); }
+.sede-tag.yellow { background: rgba(242, 172, 41, 0.15); color: var(--yellow); }
+
 .sede-body {
     padding: 30px;
     flex: 1;
 }
 .sede-body p {
     font-family: var(--body);
-    font-size: 15px;
+    font-size: 14px;
     color: #555;
     line-height: 1.7;
     margin-bottom: 20px;
 }
 .sede-info {
     list-style: none;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 .sede-info li {
     font-family: var(--body);
-    font-size: 14px;
+    font-size: 13px;
     color: var(--black);
     margin-bottom: 12px;
     display: flex;
@@ -181,7 +86,8 @@
 }
 .sede-info li strong {
     font-weight: 600;
-    min-width: 80px;
+    min-width: 70px;
+    display: inline-block;
 }
 .sede-footer {
     padding: 20px 30px;
@@ -190,7 +96,7 @@
 }
 .sede-footer a {
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -202,11 +108,16 @@
 }
 .sede-footer a:hover { gap: 15px; }
 
-@media (max-width: 800px) {
+/* Ajuste del fondo del Hero para esta página */
+.hero-bg-sedes { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/caminando.png'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; 
+}
+
+@media (max-width: 1000px) {
     .sedes-grid { grid-template-columns: 1fr; }
-    .map-pin::after { display: none; } /* Desactivar tooltip en móvil */
-    .map-pin { width: 20px; height: 20px; border-width: 3px; }
-    .map-wrapper { padding: 0; }
 }
 </style>
 </head>
@@ -225,7 +136,7 @@
 <main>
 
 <!-- HERO -->
-<section class="hero hero-bg-research">
+<section class="hero hero-bg-sedes">
 <div class="hero-noise"></div>
 <div class="hero-topline">
     <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / SEDES</span>
@@ -234,9 +145,9 @@
 <div class="hero-content">
 <h1>Nuestras <em>raíces.</em></h1>
 <div class="hero-bottom">
-<p>Operamos desde el oriente de El Salvador. Dos sedes físicas que combinan la precisión técnica con el compromiso territorial.</p>
-<a class="circle-button" href="#mapa">
-    <span>Ver Mapa</span>
+<p>Operamos desde el oriente de El Salvador. Tres sedes físicas que combinan la precisión técnica, la gestión administrativa y la logística territorial.</p>
+<a class="circle-button" href="#sedes">
+    <span>Explorar</span>
     <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
 </a>
 </div>
@@ -248,57 +159,32 @@
         <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>ATENCIÓN PRESENCIAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>ATENCIÓN PRESENCIAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
     </div>
     <!-- BLOQUE 2 (DUPLICADO) -->
     <div class="marquee-content">
         <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>ATENCIÓN PRESENCIAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>COBERTURA REGIONAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE MORAZÁN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
         <span>SEDE SAN MIGUEL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
-        <span>ATENCIÓN PRESENCIAL</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CENTRO DE DISTRIBUCIÓN</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
     </div>
 </div>
-</div>
-</section>
-
-<!-- MAPA INTERACTIVO -->
-<section class="section" id="mapa" style="background:var(--cream); padding-top: var(--space-section);">
-<div class="section-meta">
-    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
-    <span>UBICACIÓN GEOGRÁFICA</span>
-</div>
-<div class="container">
-    <!-- Envolvemos el mapa en un contenedor más limpio -->
-    <div class="map-wrapper" data-reveal="">
-        <div class="map-container">
-            <img src="assets/el-salvador-map.png" alt="Mapa de El Salvador" class="map-image">
-            
-            <!-- Pin Guatajiagua (Morazán) -->
-            <div class="map-pin blue" style="top: 50%; left: 68%;" data-title="Colecturía Windsor (Guatajiagua)"></div>
-            
-            <!-- Pin San Miguel -->
-            <div class="map-pin" style="top: 63%; left: 78%;" data-title="Windsor Print (San Miguel)"></div>
-        </div>
-    </div>
-    <p style="text-align: center; font-family: var(--sans); font-size: 11px; margin-top: 20px; color: var(--grey-dark);">
-        * Pasa el cursor sobre los puntos para ver los nombres de las sedes.
-    </p>
 </div>
 </section>
 
 <!-- TARJETAS DE SEDES -->
-<section class="section" style="background:var(--white);">
+<section class="section" id="sedes" style="background:var(--cream);">
 <div class="section-meta">
-    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
-    <span>NUESTRAS SEDES</span>
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
+    <span>NUESTRAS UBICACIONES</span>
 </div>
 <div class="container">
     <div class="sedes-grid">
@@ -312,9 +198,9 @@
             <div class="sede-body">
                 <p>Nuestro centro de operaciones y gestión administrativa. Aquí se coordinan los proyectos estratégicos, la curaduría de talento y las relaciones públicas de la firma.</p>
                 <ul class="sede-info">
-                    <li><strong>Ubicación:</strong> Guatajiagua, Morazán, El Salvador.</li>
+                    <li><strong>Ubicación:</strong> Guatajiagua, Morazán.</li>
                     <li><strong>Función:</strong> Dirección, Estrategia y Atención al Cliente.</li>
-                    <li><strong>Horario:</strong> Lunes a Viernes, 8:00 AM - 5:00 PM.</li>
+                    <li><strong>Horario:</strong> L-V, 8:00 AM - 5:00 PM.</li>
                 </ul>
             </div>
             <div class="sede-footer">
@@ -325,20 +211,38 @@
         <!-- Sede 2: Windsor Print -->
         <div class="sede-card" data-reveal="">
             <div class="sede-header">
-                <!-- CAMBIADO A SEDE SAN MIGUEL -->
                 <span class="sede-tag">Sede San Miguel</span>
                 <h3>Windsor Print</h3>
             </div>
             <div class="sede-body">
                 <p>Nuestro brazo de producción y materialización física. Equipada con tecnología de impresión de alta precisión para materializar la identidad visual de nuestros clientes.</p>
                 <ul class="sede-info">
-                    <li><strong>Ubicación:</strong> San Miguel, El Salvador.</li>
-                    <li><strong>Función:</strong> Producción, Impresión y Desarrollo Tecnológico.</li>
-                    <li><strong>Horario:</strong> Lunes a Viernes, 8:00 AM - 6:00 PM.</li>
+                    <li><strong>Ubicación:</strong> San Miguel, San Miguel.</li>
+                    <li><strong>Función:</strong> Producción, Impresión y Desarrollo.</li>
+                    <li><strong>Horario:</strong> L-V, 8:00 AM - 6:00 PM.</li>
                 </ul>
             </div>
             <div class="sede-footer">
                 <a href="contacto.html">Solicitar Producción <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-black" alt="" style="width: 14px;"></span></a>
+            </div>
+        </div>
+
+        <!-- Sede 3: Centro de Distribución -->
+        <div class="sede-card" data-reveal="">
+            <div class="sede-header">
+                <span class="sede-tag yellow">Logística</span>
+                <h3>Centro de Distribución</h3>
+            </div>
+            <div class="sede-body">
+                <p>Nuestro nodo logístico y de almacenamiento. Desde aquí se gestionan los inventarios de material impreso, equipos y la distribución de proyectos a nivel nacional.</p>
+                <ul class="sede-info">
+                    <li><strong>Ubicación:</strong> Yamabal, Morazán.</li>
+                    <li><strong>Función:</strong> Almacenamiento, Logística y Despacho.</li>
+                    <li><strong>Horario:</strong> L-V, 8:00 AM - 5:00 PM.</li>
+                </ul>
+            </div>
+            <div class="sede-footer">
+                <a href="contacto.html">Coordinar Envío <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-black" alt="" style="width: 14px;"></span></a>
             </div>
         </div>
 
