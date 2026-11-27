@@ -165,17 +165,17 @@
 ========================================================= */
 .map-section {
     background: var(--black);
-    padding: var(--space-section) 6vw; /* Márgenes laterales respetados */
+    padding: var(--space-section) 6vw; 
     color: var(--white);
-    overflow: hidden; /* Evita desbordes horizontales */
+    overflow: hidden; 
 }
 
 .map-grid-wrapper {
     width: 100%;
-    max-width: 700px; /* Tamaño controlado para que no se estire */
+    max-width: 700px; 
     margin: 0 auto;
     position: relative;
-    aspect-ratio: 1 / 1; /* Forzamos un cuadrado perfecto */
+    aspect-ratio: 1 / 1; 
     background: rgba(255,255,255,0.02);
     border-radius: var(--radius);
     border: 1px solid rgba(255,255,255,0.05);
@@ -228,7 +228,7 @@
     white-space: nowrap;
 }
 
-/* Coordenadas del triángulo (viewBox 0 0 100 100) */
+/* Coordenadas del triángulo */
 .node-guat { top: 15%; left: 50%; }
 .node-smg  { top: 85%; left: 85%; }
 .node-yam  { top: 85%; left: 15%; }
@@ -241,7 +241,7 @@
 .vehicles-container {
     position: absolute;
     inset: 0;
-    pointer-events: none; /* El contenedor no bloquea el mouse */
+    pointer-events: none; 
 }
 
 /* Vehículo (Área de hover grande) */
@@ -254,9 +254,14 @@
     justify-content: center;
     transform: translate(-50%, -50%);
     z-index: 20;
-    pointer-events: auto; /* El vehículo sí detecta el mouse */
-    transition: left 1s linear, top 1s linear;
+    pointer-events: auto; 
+    transition: left 1s linear, top 1s linear; /* Animación para Radar Real */
     cursor: pointer;
+}
+
+/* ELIMINAMOS LA TRANSICIÓN EN EL SIMULADOR PARA QUE NO SE QUEDEN EN EL CENTRO */
+#sim-vehicles .vehicle {
+    transition: none !important; 
 }
 
 /* El punto visual interno */
@@ -269,7 +274,7 @@
 .vehicle.green .vehicle-dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
 .vehicle.yellow .vehicle-dot { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
 
-/* Tooltip (No parpadea por el área grande del vehículo) */
+/* Tooltip (Anti-parpadeo) */
 .vehicle-tooltip {
     position: absolute;
     bottom: 120%;
@@ -402,7 +407,7 @@
 <div class="container" style="max-width: 1000px; margin: 0 auto;">
     <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
         <h2 style="color:var(--white);">Monitoreo de <span>Flota.</span></h2>
-        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Posición de los micros basada en la hora actual. Pasa el cursor sobre los puntos para ver los detalles.</p>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Posición de los micros basada en la hora actual de tu dispositivo. Pasa el cursor sobre los puntos para ver los detalles del viaje.</p>
     </div>
 
     <div class="map-grid-wrapper" id="realtime-map">
@@ -439,7 +444,7 @@
 <div class="container" style="max-width: 1000px; margin: 0 auto;">
     <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
         <h2 style="color:var(--white);">Ciclo de <span>Operaciones.</span></h2>
-        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Un día completo de operaciones en 30 segundos. Observa cómo fluyen todas las rutas de forma simultánea.</p>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Un día completo de operaciones acelerado. Observa cómo todos los micros salen de las sedes y recorren sus rutas.</p>
     </div>
 
     <div class="sim-clock-wrap">
@@ -784,7 +789,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateLiveRadar() {
         const now = new Date();
-        // now.setHours(8, 20, 0); // Para probar una hora específica
         const currentHour = now.getHours();
         const currentMinute = now.getMinutes();
         const nowInMinutes = currentHour * 60 + currentMinute;
@@ -840,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateLiveRadar();
 
     // ==========================================
-    // 2. SIMULACIÓN INFINITA
+    // 2. SIMULACIÓN INFINITA (CICLO DE OPERACIONES)
     // ==========================================
     const simContainer = document.getElementById('sim-vehicles');
     const simClock = document.getElementById('sim-clock');
@@ -849,7 +853,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let simTime = 420; // 7:00 AM
 
     function updateSimulation() {
-        simTime += 1; // 1 minuto simulado por ciclo de animación
+        // Aumentamos el tiempo. 
+        // 1 frame = 2 minutos simulados. 
+        // 600 minutos (10 horas) / 2 = 300 frames = 5 segundos reales por día.
+        simTime += 2; 
         
         if (simTime > 1020) simTime = 420; // Loop a las 5:00 PM
 
@@ -877,6 +884,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         simContainer.appendChild(el);
                         simVehicles.set(key, el);
                     }
+                    
+                    // Aplicar posiciones
                     el.style.left = `${pos.x}%`;
                     el.style.top = `${pos.y}%`;
                 }
