@@ -17,99 +17,150 @@
     background-size: cover; background-position: center; background-attachment: fixed; 
 }
 
-.route-container {
-    max-width: 900px;
+/* Grid de Rutas */
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: var(--max-width);
     margin: 40px auto 0;
+}
+
+.route-card {
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.route-header {
+.route-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: var(--blue);
+}
+
+.route-card-header {
+    padding: 24px 30px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 20px;
-    border-bottom: 2px dashed var(--line);
-    margin-bottom: 30px;
 }
 
-.route-cities {
+.route-card-header h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--black);
+}
+
+.badge-direct {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(50, 217, 122, 0.15);
+    color: var(--green-dark);
+}
+.badge-stop {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(242, 172, 41, 0.15);
+    color: var(--yellow);
+}
+
+.route-card-body {
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.route-path {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    margin-bottom: 25px;
     font-family: var(--sans);
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.route-line {
+.route-path .city {
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.route-path .arrow {
     flex: 1;
     height: 2px;
-    background: var(--blue);
+    background: var(--line);
     position: relative;
 }
 
-.route-line::after {
+.route-path .arrow::after {
     content: '';
     position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 8px solid var(--blue);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid var(--line);
 }
 
-.route-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
+.route-path .arrow.direct {
+    background: var(--blue);
 }
-
-.route-info-block h4 {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 15px;
+.route-path .arrow.direct::after {
+    border-left-color: var(--blue);
 }
-
-.route-info-block p {
-    font-family: var(--body);
-    font-size: 15px;
-    color: #444;
-    line-height: 1.7;
-    margin-bottom: 15px;
+.route-path .arrow.stop {
+    background: repeating-linear-gradient(90deg, var(--line), var(--line) 4px, transparent 4px, transparent 8px);
+    border: none;
+}
+.route-path .arrow.stop::after {
+    border-left-color: var(--line);
 }
 
 .route-schedule {
     list-style: none;
-    background: var(--cream);
-    padding: 20px;
-    border-radius: var(--radius-sm);
+    margin-top: auto;
+    border-top: 1px solid var(--cream);
+    padding-top: 20px;
 }
 
 .route-schedule li {
-    font-family: var(--body);
-    font-size: 14px;
-    color: var(--black);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
+    font-family: var(--body);
+    font-size: 14px;
+    padding: 8px 0;
+    color: #444;
 }
-.route-schedule li:last-child { border-bottom: none; }
-.route-schedule li strong { font-family: var(--sans); font-weight: 700; }
 
-@media (max-width: 800px) {
-    .route-details { grid-template-columns: 1fr; }
-    .route-cities { font-size: 18px; }
-    .route-container { padding: 24px; }
+.route-schedule li strong {
+    font-family: var(--sans);
+    font-weight: 700;
+    color: var(--black);
+}
+
+@media (max-width: 900px) {
+    .routes-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -172,7 +223,7 @@
 </div>
 </section>
 
-<!-- RUTAS Y HORARIOS -->
+<!-- SISTEMA DE RUTAS -->
 <section class="section" id="rutas" style="background:var(--cream);">
 <div class="section-meta">
     <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
@@ -180,63 +231,150 @@
 </div>
 <div class="container">
 <div class="services-heading" style="padding-top:40px; padding-bottom: 0;">
-<h2>Rutas inter-sedes <span>sin costo.</span></h2>
-<p>Nuestra flota interna conecta los puntos neurálgicos de la empresa. El servicio está disponible exclusivamente para el personal de Windsor y clientes que tengan una reunión agendada en alguna de las sedes.</p>
+<h2>Red de conexiones <span>sin costo.</span></h2>
+<p>Nuestra flota interna conecta los puntos neurálgicos de la empresa. Contamos con salidas simultáneas y rutas cruzadas para garantizar que siempre haya una unidad disponible.</p>
 </div>
 
-<!-- Ruta 1 -->
-<div class="route-container" data-reveal="">
-    <div class="route-header">
-        <div class="route-cities">
-            <span>Guatajiagua</span>
-            <div class="route-line"></div>
-            <span>San Miguel</span>
+<div class="routes-grid">
+    
+    <!-- RUTA 1: Yamabal -> San Miguel -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Yamabal</h3>
+            <span class="badge-direct">Directo</span>
         </div>
-        <span class="sede-tag" style="margin:0;">Ruta Principal</span>
-    </div>
-    <div class="route-details">
-        <div class="route-info-block">
-            <h4>Información del Trayecto</h4>
-            <p>Salida desde la Colecturía Windsor (Sede Central) hacia Windsor Print. El viaje tiene una duración aproximada de 45 minutos.</p>
-            <p><strong>Importante:</strong> Los colaboradores deben presentar su credencial interna. Los clientes deben mostrar el correo de confirmación de su cita.</p>
-        </div>
-        <div class="route-info-block">
-            <h4>Horarios de Salida</h4>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Yamabal</span>
+                <div class="arrow direct"></div>
+                <span class="city">San Miguel</span>
+            </div>
             <ul class="route-schedule">
-                <li><span>Ida (Guatajiagua a San Miguel)</span> <strong>07:00 AM</strong></li>
-                <li><span>Retorno (San Miguel a Guatajiagua)</span> <strong>05:00 PM</strong></li>
-                <li><span>Viaje Extra (Mediodía)</span> <strong>12:30 PM</strong></li>
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>40 min</strong></li>
             </ul>
         </div>
     </div>
-</div>
 
-<!-- Ruta 2 -->
-<div class="route-container" data-reveal="">
-    <div class="route-header">
-        <div class="route-cities">
-            <span>Guatajiagua</span>
-            <div class="route-line" style="background: var(--green);"></div>
-            <span>Yamabal</span>
+    <!-- RUTA 2: Guatajiagua -> San Miguel -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Guatajiagua</h3>
+            <span class="badge-direct">Directo</span>
         </div>
-        <span class="sede-tag" style="margin:0; background: rgba(50, 217, 122, 0.15); color: var(--green-dark);">Ruta de Distribución</span>
-    </div>
-    <div class="route-details">
-        <div class="route-info-block">
-            <h4>Información del Trayecto</h4>
-            <p>Conecta la Sede Central con el Centro de Distribución Windsor. Esta ruta está diseñada principalmente para el personal de logística y despacho de materiales.</p>
-            <p><strong>Nota:</strong> El espacio para pasajeros es limitado debido a la carga. Se requiere reserva previa con el área de operaciones.</p>
-        </div>
-        <div class="route-info-block">
-            <h4>Horarios de Salida</h4>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Guatajiagua</span>
+                <div class="arrow direct"></div>
+                <span class="city">San Miguel</span>
+            </div>
             <ul class="route-schedule">
-                <li><span>Ida (Guatajiagua a Yamabal)</span> <strong>06:30 AM</strong></li>
-                <li><span>Retorno (Yamabal a Guatajiagua)</span> <strong>04:30 PM</strong></li>
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>45 min</strong></li>
             </ul>
         </div>
     </div>
-</div>
 
+    <!-- RUTA 3: San Miguel -> Yamabal -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (1)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow direct"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>05:00 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>40 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 4: San Miguel -> Guatajiagua -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (2)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow direct"></div>
+                <span class="city">Guatajiagua</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>05:00 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>45 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 5: San Miguel -> Guatajiagua -> Yamabal (Con parada) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de San Miguel (3)</h3>
+            <span class="badge-stop">Con Parada</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">San Miguel</span>
+                <div class="arrow stop"></div>
+                <span class="city">Guatajiagua</span>
+                <div class="arrow stop"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>04:30 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>1h 15m</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 6: Yamabal -> San Miguel -> Guatajiagua (Con parada) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Yamabal (Retorno)</h3>
+            <span class="badge-stop">Con Parada</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Yamabal</span>
+                <div class="arrow stop"></div>
+                <span class="city">San Miguel</span>
+                <div class="arrow stop"></div>
+                <span class="city">Guatajiagua</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>04:30 PM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>1h 15m</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- RUTA 7: Guatajiagua -> Yamabal (Ruta corta) -->
+    <div class="route-card" data-reveal="">
+        <div class="route-card-header">
+            <h3>Salida de Guatajiagua (2)</h3>
+            <span class="badge-direct">Directo</span>
+        </div>
+        <div class="route-card-body">
+            <div class="route-path">
+                <span class="city">Guatajiagua</span>
+                <div class="arrow direct"></div>
+                <span class="city">Yamabal</span>
+            </div>
+            <ul class="route-schedule">
+                <li><span>Frecuencia de salida</span> <strong>07:00 AM</strong></li>
+                <li><span>Tiempo estimado</span> <strong>30 min</strong></li>
+            </ul>
+        </div>
+    </div>
+
+</div>
 </div>
 </section>
 
