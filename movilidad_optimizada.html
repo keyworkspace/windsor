@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Windsor · Movilidad y Transporte</title>
+<meta content="Red de transporte gratuito de Windsor. Horarios de salida y llegada entre las sedes de Guatajiagua, San Miguel y Yamabal." name="description">
+<link href="assets/favicon.png" rel="icon" type="image/png">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<style>
+/* Estilos específicos para Movilidad */
+.hero-bg-movilidad { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/tech.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+
+/* =========================================================
+   SECCIÓN DE TABLAS (RUTAS)
+========================================================= */
+.sede-routes-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--space-content) 0;
+    border-bottom: 1px solid var(--line);
+}
+.sede-routes-container:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.sede-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.sede-title-wrap h2 {
+    font-family: var(--sans);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0;
+}
+.sede-badge {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+}
+.badge-guat { background: rgba(5, 131, 242, 0.15); color: var(--blue-dark); }
+.badge-smg { background: rgba(50, 217, 122, 0.15); color: var(--green-dark); }
+.badge-yam { background: rgba(242, 172, 41, 0.15); color: var(--yellow); }
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+.route-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.route-card-header {
+    padding: 20px 24px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.route-card-header h3 {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+.badge-direct {
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(50, 217, 122, 0.15);
+    color: var(--green-dark);
+}
+.badge-stop {
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(242, 172, 41, 0.15);
+    color: var(--yellow);
+}
+.route-card-body { padding: 24px; }
+.route-path {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+}
+.route-path .city { color: var(--black); white-space: nowrap; }
+.route-path .arrow {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    position: relative;
+}
+.route-path .arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid var(--line);
+}
+.route-path .arrow.direct { background: var(--blue); }
+.route-path .arrow.direct::after { border-left-color: var(--blue); }
+.route-path .arrow.stop { background: repeating-linear-gradient(90deg, var(--line), var(--line) 4px, transparent 4px, transparent 8px); }
+.route-path .arrow.stop::after { border-left-color: var(--line); }
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--body);
+    font-size: 13px;
+}
+.schedule-table th {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey-dark);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+.schedule-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cream);
+    color: #444;
+}
+.schedule-table tr:last-child td { border-bottom: none; }
+.schedule-table td:last-child { text-align: right; font-weight: 600; color: var(--black); }
+
+/* =========================================================
+   SECCIÓN DE MAPAS ANIMADOS
+========================================================= */
+.map-section {
+    background: var(--black);
+    padding: var(--space-section) 6vw; 
+    color: var(--white);
+    overflow: hidden; 
+}
+
+.map-grid-wrapper {
+    width: 100%;
+    max-width: 700px; 
+    margin: 0 auto;
+    position: relative;
+    aspect-ratio: 1 / 1; 
+    background: rgba(255,255,255,0.02);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.map-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.map-line {
+    stroke: rgba(255,255,255,0.15);
+    stroke-width: 3;
+    stroke-dasharray: 8 8;
+    stroke-linecap: round;
+}
+.map-line.active { stroke: rgba(255,255,255,0.3); }
+
+/* Nodos (Sedes) */
+.map-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+}
+.node-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 4px solid var(--black);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+}
+.node-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    white-space: nowrap;
+}
+
+/* Coordenadas del triángulo */
+.node-guat { top: 15%; left: 50%; }
+.node-smg  { top: 85%; left: 85%; }
+.node-yam  { top: 85%; left: 15%; }
+
+.node-guat .node-dot { background: var(--blue); box-shadow: 0 0 15px var(--blue); }
+.node-smg .node-dot { background: var(--green); box-shadow: 0 0 15px var(--green); }
+.node-yam .node-dot { background: var(--yellow); box-shadow: 0 0 15px var(--yellow); }
+
+/* Contenedores de vehículos */
+.vehicles-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; 
+}
+
+/* Vehículo (Área de hover grande) */
+.vehicle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    pointer-events: auto; 
+    transition: left 1s linear, top 1s linear; /* Animación para Radar Real */
+    cursor: pointer;
+}
+
+#sim-vehicles .vehicle {
+    transition: none !important; /* Sin transición para el simulador */
+}
+
+.vehicle-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+.vehicle.blue .vehicle-dot { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.vehicle.green .vehicle-dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.vehicle.yellow .vehicle-dot { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+
+/* Tooltip */
+.vehicle-tooltip {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--white);
+    color: var(--black);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--body);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+.vehicle-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--white) transparent transparent transparent;
+}
+.vehicle-tooltip strong {
+    font-family: var(--sans);
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+.vehicle:hover .vehicle-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Controles de Simulación */
+.sim-controls-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.sim-clock-wrap {
+    text-align: center; 
+    color: var(--white); 
+    font-family: var(--sans); 
+}
+.sim-clock-val {
+    color: var(--green); 
+    font-weight: 800; 
+    font-size: 28px;
+    display: inline-block;
+    min-width: 80px;
+}
+
+/* Slider de Velocidad */
+.speed-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.speed-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grey-dark);
+}
+.speed-slider {
+    -webkit-appearance: none;
+    width: 150px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    outline: none;
+}
+.speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--green);
+}
+.speed-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--green);
+    border: none;
+}
+
+@media (max-width: 900px) {
+    .routes-grid { grid-template-columns: 1fr; }
+    .sede-title-wrap h2 { font-size: 24px; }
+    .node-label { font-size: 9px; }
+    .node-dot { width: 16px; height: 16px; border-width: 2px; }
+}
+</style>
+</head>
+<body class="">
+
+<!-- PRELOADER -->
+<div class="preloader">
+<div class="preloader-logo">W</div>
+<div class="preloader-line"><span></span></div>
+<div class="preloader-text">WINDSOR</div>
+</div>
+
+<!-- HEADER INYECTADO POR LAYOUT.JS -->
+<div id="site-header"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero hero-bg-movilidad">
+<div class="hero-noise"></div>
+<div class="hero-topline">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / MOVILIDAD</span>
+    <span style="display: flex; align-items: center; gap: 10px;">TRANSPORTE</span>
+</div>
+<div class="hero-content">
+<h1>Conectividad <em>total.</em></h1>
+<div class="hero-bottom">
+<p>Sistema de transporte propio y gratuito para colaboradores y clientes. Operamos de <strong>07:00 AM a 04:00 PM</strong>, conectando nuestras tres sedes con salidas cada hora.</p>
+<a class="circle-button" href="#monitoreo">
+    <span>Ver Mapa</span>
+    <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
+</a>
+</div>
+</div>
+<div class="hero-marquee">
+<div class="marquee-track">
+    <!-- BLOQUE 1 -->
+    <div class="marquee-content">
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>SALIDAS CADA HORA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>07:00 AM - 04:00 PM</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS Y CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>SALIDAS CADA HORA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>07:00 AM - 04:00 PM</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS Y CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+    <!-- BLOQUE 2 (DUPLICADO) -->
+    <div class="marquee-content">
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>SALIDAS CADA HORA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>07:00 AM - 04:00 PM</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS Y CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>SALIDAS CADA HORA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>07:00 AM - 04:00 PM</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS Y CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- MAPA 1: RADAR EN TIEMPO REAL -->
+<section class="map-section" id="monitoreo">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
+    <span>RADAR EN TIEMPO REAL</span>
+</div>
+<div class="container" style="max-width: 1000px; margin: 0 auto;">
+    <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
+        <h2 style="color:var(--white);">Monitoreo de <span>Flota.</span></h2>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Posición de los micros basada en la hora actual de tu dispositivo. Pasa el cursor sobre los puntos para ver los detalles del viaje.</p>
+    </div>
+
+    <div class="map-grid-wrapper" id="realtime-map">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="15" x2="85" y2="85" class="map-line active" />
+            <line x1="85" y1="85" x2="15" y2="85" class="map-line active" />
+            <line x1="15" y1="85" x2="50" y2="15" class="map-line active" />
+        </svg>
+
+        <div class="map-node node-guat">
+            <div class="node-dot"></div>
+            <span class="node-label">Guatajiagua</span>
+        </div>
+        <div class="map-node node-smg">
+            <div class="node-dot"></div>
+            <span class="node-label">San Miguel</span>
+        </div>
+        <div class="map-node node-yam">
+            <div class="node-dot"></div>
+            <span class="node-label">Yamabal</span>
+        </div>
+
+        <div id="live-vehicles" class="vehicles-container"></div>
+    </div>
+</div>
+</section>
+
+<!-- MAPA 2: SIMULACIÓN ACELERADA -->
+<section class="map-section" style="padding-top: 0;">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15); margin-bottom: 40px; max-width: 1000px; margin-left: auto; margin-right: auto;">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">03</span>
+    <span>SIMULACIÓN DE FLUJO</span>
+</div>
+<div class="container" style="max-width: 1000px; margin: 0 auto;">
+    <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
+        <h2 style="color:var(--white);">Ciclo de <span>Operaciones.</span></h2>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Visualización del flujo diario. Ajusta la velocidad con el control deslizante para ver los detalles de cada ruta.</p>
+    </div>
+
+    <!-- Controles -->
+    <div class="sim-controls-wrap">
+        <div class="sim-clock-wrap">
+            Hora simulada: <span id="sim-clock" class="sim-clock-val">07:00</span>
+        </div>
+        <div class="speed-slider-container">
+            <span class="speed-label">Lento</span>
+            <input type="range" id="speed-slider" class="speed-slider" min="0.1" max="3" step="0.1" value="1">
+            <span class="speed-label">Rápido</span>
+        </div>
+    </div>
+
+    <div class="map-grid-wrapper">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="15" x2="85" y2="85" class="map-line active" />
+            <line x1="85" y1="85" x2="15" y2="85" class="map-line active" />
+            <line x1="15" y1="85" x2="50" y2="15" class="map-line active" />
+        </svg>
+
+        <div class="map-node node-guat">
+            <div class="node-dot"></div>
+            <span class="node-label">Guatajiagua</span>
+        </div>
+        <div class="map-node node-smg">
+            <div class="node-dot"></div>
+            <span class="node-label">San Miguel</span>
+        </div>
+        <div class="map-node node-yam">
+            <div class="node-dot"></div>
+            <span class="node-label">Yamabal</span>
+        </div>
+
+        <div id="sim-vehicles" class="vehicles-container"></div>
+    </div>
+</div>
+</section>
+
+<!-- SISTEMA DE RUTAS (TABLAS) -->
+<section class="section" id="rutas" style="background:var(--cream); padding-top: var(--space-section);">
+<div class="container">
+    <div class="section-meta" style="margin-bottom: 40px;">
+        <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">04</span>
+        <span>HORARIOS POR SEDE</span>
+    </div>
+
+    <!-- SEDE GUATAJIAGUA -->
+    <div class="sede-routes-container">
+        <div class="sede-title-wrap">
+            <span class="sede-badge badge-guat">Sede Central</span>
+            <h2>Guatajiagua</h2>
+        </div>
+        <div class="routes-grid">
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia San Miguel</h3>
+                    <span class="badge-direct">Directo</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">Guatajiagua</span>
+                        <div class="arrow direct"></div>
+                        <span class="city">San Miguel</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>07:45 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>08:45 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>09:45 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>10:45 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>11:45 AM</td></tr>
+                            <tr><td>12:00 PM</td><td>12:45 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>01:45 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>02:45 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>03:45 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia Yamabal</h3>
+                    <span class="badge-direct">Directo</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">Guatajiagua</span>
+                        <div class="arrow direct"></div>
+                        <span class="city">Yamabal</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>07:30 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>08:30 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>09:30 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>10:30 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>11:30 AM</td></tr>
+                            <tr><td>12:00 PM</td><td>12:30 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>01:30 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>02:30 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>03:30 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEDE SAN MIGUEL -->
+    <div class="sede-routes-container">
+        <div class="sede-title-wrap">
+            <span class="sede-badge badge-smg">Sede San Miguel</span>
+            <h2>San Miguel</h2>
+        </div>
+        <div class="routes-grid">
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia Guatajiagua</h3>
+                    <span class="badge-direct">Directo</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">San Miguel</span>
+                        <div class="arrow direct"></div>
+                        <span class="city">Guatajiagua</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>07:45 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>08:45 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>09:45 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>10:45 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>11:45 AM</td></tr>
+                            <tr><td>12:00 PM</td><td>12:45 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>01:45 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>02:45 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>03:45 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia Yamabal</h3>
+                    <span class="badge-direct">Directo</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">San Miguel</span>
+                        <div class="arrow direct"></div>
+                        <span class="city">Yamabal</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>07:40 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>08:40 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>09:40 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>10:40 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>11:40 AM</td></tr>
+                            <tr><td>12:00 PM</td><td>12:40 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>01:40 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>02:40 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>03:40 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia Yamabal (Vía Guatajiagua)</h3>
+                    <span class="badge-stop">Con Parada</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">San Miguel</span>
+                        <div class="arrow stop"></div>
+                        <span class="city">Guatajiagua</span>
+                        <div class="arrow stop"></div>
+                        <span class="city">Yamabal</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>08:15 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>09:15 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>10:15 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>11:15 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>12:15 PM</td></tr>
+                            <tr><td>12:00 PM</td><td>01:15 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>02:15 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>03:15 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>04:15 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEDE YAMABAL -->
+    <div class="sede-routes-container">
+        <div class="sede-title-wrap">
+            <span class="sede-badge badge-yam">Sede Yamabal</span>
+            <h2>Yamabal</h2>
+        </div>
+        <div class="routes-grid">
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia San Miguel</h3>
+                    <span class="badge-direct">Directo</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">Yamabal</span>
+                        <div class="arrow direct"></div>
+                        <span class="city">San Miguel</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>07:40 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>08:40 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>09:40 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>10:40 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>11:40 AM</td></tr>
+                            <tr><td>12:00 PM</td><td>12:40 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>01:40 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>02:40 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>03:40 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-card-header">
+                    <h3>Hacia Guatajiagua (Vía San Miguel)</h3>
+                    <span class="badge-stop">Con Parada</span>
+                </div>
+                <div class="route-card-body">
+                    <div class="route-path">
+                        <span class="city">Yamabal</span>
+                        <div class="arrow stop"></div>
+                        <span class="city">San Miguel</span>
+                        <div class="arrow stop"></div>
+                        <span class="city">Guatajiagua</span>
+                    </div>
+                    <table class="schedule-table">
+                        <thead><tr><th>Salida</th><th>Llegada</th></tr></thead>
+                        <tbody>
+                            <tr><td>07:00 AM</td><td>08:25 AM</td></tr>
+                            <tr><td>08:00 AM</td><td>09:25 AM</td></tr>
+                            <tr><td>09:00 AM</td><td>10:25 AM</td></tr>
+                            <tr><td>10:00 AM</td><td>11:25 AM</td></tr>
+                            <tr><td>11:00 AM</td><td>12:25 PM</td></tr>
+                            <tr><td>12:00 PM</td><td>01:25 PM</td></tr>
+                            <tr><td>01:00 PM</td><td>02:25 PM</td></tr>
+                            <tr><td>02:00 PM</td><td>03:25 PM</td></tr>
+                            <tr><td>03:00 PM</td><td>04:25 PM</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cide-link section">
+<div class="container">
+<h2><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> ¿Necesitás coordinar transporte? <span>Contactá a logística.</span></h2>
+<p>Si sos cliente y necesitás transporte para una visita a nuestras sedes, o si sos colaborador y tenés dudas sobre las rutas, escribinos.</p>
+<a class="hook-button" href="contacto.html">Solicitar Transporte <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-sm icon-white" alt=""></span></a>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER INYECTADO POR LAYOUT.JS -->
+<div id="site-footer"></div>
+
+<script src="layout.js"></script>
+<script src="script.js"></script>
+
+<!-- SCRIPT PARA LOS MAPAS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Coordenadas exactas en un lienzo de 100x100
+    const nodes = {
+        guat: { x: 50, y: 15 },
+        smg:  { x: 85, y: 85 },
+        yam:  { x: 15, y: 85 }
+    };
+
+    const routes = [
+        { id: 'guat-smg', name: 'Guatajiagua -> San Miguel', path: ['guat', 'smg'], duration: 45, color: 'blue', offset: 0 },
+        { id: 'guat-yam', name: 'Guatajiagua -> Yamabal', path: ['guat', 'yam'], duration: 30, color: 'blue', offset: 30 },
+        { id: 'smg-guat', name: 'San Miguel -> Guatajiagua', path: ['smg', 'guat'], duration: 45, color: 'green', offset: 0 },
+        { id: 'smg-yam', name: 'San Miguel -> Yamabal', path: ['smg', 'yam'], duration: 40, color: 'green', offset: 20 },
+        { id: 'yam-smg', name: 'Yamabal -> San Miguel', path: ['yam', 'smg'], duration: 40, color: 'yellow', offset: 0 },
+        { id: 'yam-guat', name: 'Yamabal -> Guatajiagua', path: ['yam', 'guat'], duration: 30, color: 'yellow', offset: 30 }
+    ];
+
+    function getPositionOnPath(path, progress) {
+        let totalDist = 0;
+        let segments = [];
+        for (let i = 0; i < path.length - 1; i++) {
+            const p1 = nodes[path[i]];
+            const p2 = nodes[path[i+1]];
+            const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+            segments.push({ p1, p2, dist });
+            totalDist += dist;
+        }
+
+        const targetDist = totalDist * progress;
+        let currentDist = 0;
+
+        for (let seg of segments) {
+            if (currentDist + seg.dist >= targetDist) {
+                const segProgress = (targetDist - currentDist) / seg.dist;
+                const x = seg.p1.x + (seg.p2.x - seg.p1.x) * segProgress;
+                const y = seg.p1.y + (seg.p2.y - seg.p1.y) * segProgress;
+                return { x, y };
+            }
+            currentDist += seg.dist;
+        }
+        return nodes[path[path.length - 1]];
+    }
+
+    function formatTime(minutesTotal) {
+        let h = Math.floor(minutesTotal / 60) % 24;
+        let m = Math.floor(minutesTotal % 60);
+        let ampm = h >= 12 && h < 24 ? 'PM' : 'AM';
+        h = h % 12;
+        h = h ? h : 12;
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
+    }
+
+    // RADAR + SIMULADOR: misma fuente de horarios, con offsets reales.
+    const liveContainer = document.getElementById('live-vehicles');
+    const simContainer = document.getElementById('sim-vehicles');
+    const simClock = document.getElementById('sim-clock');
+    const speedSlider = document.getElementById('speed-slider');
+    const simVehicles = new Map();
+    let simTime = 420, simSpeed = 5, paused = false, lastFrame = 0;
+    if (speedSlider) speedSlider.addEventListener('input', e => simSpeed = Number(e.target.value));
+    const toggle = document.getElementById('sim-toggle');
+    if(toggle) toggle.addEventListener('click',()=>{paused=!paused;toggle.textContent=paused?'Continuar':'Pausar'});
+    const reset = document.getElementById('sim-reset');
+    if(reset) reset.addEventListener('click',()=>{simTime=420;paused=false;if(toggle)toggle.textContent='Pausar'});
+    function render(container, time) {
+        if(!container)return; container.innerHTML='';
+        routes.forEach(route=>{
+            for(let dep=420+route.offset;dep<=900;dep+=60){
+                const arrival=dep+route.duration;
+                if(time<dep || time>arrival)continue;
+                const progress=(time-dep)/route.duration, pos=getPositionOnPath(route.path,progress);
+                const el=document.createElement('div');el.className=`vehicle ${route.color}`;
+                el.style.left=pos.x+'%';el.style.top=pos.y+'%';
+                el.innerHTML=`<div class="vehicle-dot"></div><div class="vehicle-tooltip"><strong>${route.name}</strong><div>Salida: ${formatTime(dep)}</div><div>Llegada: ${formatTime(arrival)}</div></div>`;
+                container.appendChild(el);
+            }
+        });
+    }
+    function liveUpdate(){const now=new Date();render(liveContainer,now.getHours()*60+now.getMinutes());setTimeout(liveUpdate,15000);}
+    liveUpdate();
+    function frame(ts){if(!lastFrame)lastFrame=ts;const delta=(ts-lastFrame)/1000;lastFrame=ts;
+        if(!paused){simTime+=delta*simSpeed;if(simTime>960)simTime=420;}
+        if(simClock){let h=Math.floor(simTime/60),m=Math.floor(simTime%60);simClock.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;}
+        render(simContainer,simTime);requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+});
+</script>
+</body>
+</html>
