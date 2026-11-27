@@ -159,7 +159,7 @@
 .schedule-table td:last-child { text-align: right; font-weight: 600; color: var(--black); }
 
 /* =========================================================
-   NUEVAS ANIMACIONES (MAPA TRIANGULAR)
+   NUEVAS ANIMACIONES (MAPA TRIANGULAR CORREGIDO)
 ========================================================= */
 .map-section {
     background: var(--black);
@@ -169,10 +169,11 @@
 }
 
 .map-grid-wrapper {
+    width: 100%;
     max-width: 800px;
+    aspect-ratio: 800 / 500;
     margin: 0 auto;
     position: relative;
-    height: 500px;
 }
 
 /* SVG Lines connecting nodes */
@@ -185,8 +186,9 @@
 }
 .map-line {
     stroke: rgba(255,255,255,0.1);
-    stroke-width: 4;
-    stroke-dasharray: 8 8;
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    transition: stroke 0.3s ease;
 }
 .map-line.active { stroke: rgba(255,255,255,0.3); }
 
@@ -219,16 +221,17 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
 }
 
-/* Posiciones exactas del triángulo */
+/* Posiciones exactas del triángulo en porcentajes */
 .node-guat { top: 15%; left: 50%; }
-.node-smg  { top: 80%; left: 85%; }
-.node-yam  { top: 80%; left: 15%; }
+.node-smg  { top: 85%; left: 80%; }
+.node-yam  { top: 85%; left: 20%; }
 
-.node-guat .node-dot { background: var(--blue); }
-.node-smg .node-dot { background: var(--green); }
-.node-yam .node-dot { background: var(--yellow); }
+.node-guat .node-dot { background: var(--blue); box-shadow: 0 0 15px var(--blue); }
+.node-smg .node-dot { background: var(--green); box-shadow: 0 0 15px var(--green); }
+.node-yam .node-dot { background: var(--yellow); box-shadow: 0 0 15px var(--yellow); }
 
 /* Vehículos */
 .vehicle {
@@ -236,38 +239,63 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--white);
     transform: translate(-50%, -50%);
     z-index: 20;
-    box-shadow: 0 0 15px currentColor;
-    transition: left 1s linear, top 1s linear; /* Suaviza el movimiento en tiempo real */
+    transition: left 1s linear, top 1s linear; /* Suaviza el movimiento */
 }
-.vehicle.blue { background: var(--blue); color: var(--blue); }
-.vehicle.green { background: var(--green); color: var(--green); }
-.vehicle.yellow { background: var(--yellow); color: var(--yellow); }
+.vehicle.blue { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.vehicle.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.vehicle.yellow { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
 
-/* Animación Infinita CSS */
-@keyframes travel-triangle {
-    0% { offset-distance: 0%; }
-    33.33% { offset-distance: 33.33%; }
-    66.66% { offset-distance: 66.66%; }
-    100% { offset-distance: 100%; }
-}
-.infinite-vehicle {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+/* Tooltip de Vehículo */
+.vehicle-tooltip {
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
     background: var(--white);
-    offset-path: path("M 400 75 L 680 400 L 120 400 Z");
-    animation: travel-triangle 10s linear infinite;
-    box-shadow: 0 0 10px var(--white);
+    color: var(--black);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--body);
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 30;
+}
+.vehicle-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--white) transparent transparent transparent;
+}
+.vehicle-tooltip strong {
+    font-family: var(--sans);
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--blue);
+}
+.vehicle:hover .vehicle-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 900px) {
     .routes-grid { grid-template-columns: 1fr; }
     .sede-title-wrap h2 { font-size: 24px; }
-    .map-grid-wrapper { height: 350px; }
     .node-label { font-size: 9px; }
+    .map-grid-wrapper { aspect-ratio: 1 / 1; }
 }
 </style>
 </head>
@@ -337,22 +365,19 @@
     <span>RADAR EN TIEMPO REAL</span>
 </div>
 <div class="container">
-
     <div class="services-heading" style="padding-bottom: 0;">
         <h2 style="color:var(--white);">Monitoreo de <span>Flota.</span></h2>
-        <p style="color:rgba(255,255,255,0.6);">Este mapa calcula la posición de los micros basándose en la hora actual de tu dispositivo. Si estás fuera del horario de 07:00 a 16:00, los vehículos aparecerán detenidos en sus sedes.</p>
+        <p style="color:rgba(255,255,255,0.6);">Este mapa calcula la posición de los micros basándose en la hora actual de tu dispositivo. Pasa el cursor sobre los puntos para ver los detalles del viaje.</p>
     </div>
 
     <!-- MAPA 1: TIEMPO REAL -->
     <div class="map-grid-wrapper" id="realtime-map">
-        <!-- SVG para las líneas -->
-        <svg class="map-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <line x1="400" y1="75" x2="680" y2="400" class="map-line active" />
-            <line x1="680" y1="400" x2="120" y2="400" class="map-line active" />
-            <line x1="120" y1="400" x2="400" y2="75" class="map-line active" />
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="15" x2="80" y2="85" class="map-line active" />
+            <line x1="80" y1="85" x2="20" y2="85" class="map-line active" />
+            <line x1="20" y1="85" x2="50" y2="15" class="map-line active" />
         </svg>
 
-        <!-- Nodos (Sedes) -->
         <div class="map-node node-guat">
             <div class="node-dot"></div>
             <span class="node-label">Guatajiagua</span>
@@ -366,14 +391,9 @@
             <span class="node-label">Yamabal</span>
         </div>
 
-        <!-- Aquí el JS inyectará los vehículos -->
+        <!-- Vehículos inyectados por JS -->
         <div id="live-vehicles"></div>
     </div>
-
-    <div style="text-align: center; margin-top: 20px; font-family: var(--sans); font-size: 12px; color: rgba(255,255,255,0.5);">
-        * Basado en la hora actual de tu navegador.
-    </div>
-
 </div>
 </section>
 
@@ -385,19 +405,21 @@
 </div>
 <div class="container">
     <div class="services-heading" style="padding-bottom: 0;">
-        <h2 style="color:var(--white);">Ciclo de <span>Rutas.</span></h2>
-        <p style="color:rgba(255,255,255,0.6);">Visualización infinita de cómo los vehículos recorren el triángulo operativo de Windsor.</p>
+        <h2 style="color:var(--white);">Simulación de <span>Rutas.</span></h2>
+        <p style="color:rgba(255,255,255,0.6);">Visualización acelerada de un día completo de operaciones. Observa cómo los buses salen de las sedes, siguen sus rutas y llegan a destino.</p>
+    </div>
+
+    <div style="text-align: center; color: var(--white); font-family: var(--sans); margin-bottom: 20px;">
+        Hora simulada: <span id="sim-clock" style="color: var(--green); font-weight: 800; font-size: 24px;">07:00</span>
     </div>
 
     <div class="map-grid-wrapper">
-        <!-- SVG para las líneas -->
-        <svg class="map-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <line x1="400" y1="75" x2="680" y2="400" class="map-line active" />
-            <line x1="680" y1="400" x2="120" y2="400" class="map-line active" />
-            <line x1="120" y1="400" x2="400" y2="75" class="map-line active" />
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="15" x2="80" y2="85" class="map-line active" />
+            <line x1="80" y1="85" x2="20" y2="85" class="map-line active" />
+            <line x1="20" y1="85" x2="50" y2="15" class="map-line active" />
         </svg>
 
-        <!-- Nodos (Sedes) -->
         <div class="map-node node-guat">
             <div class="node-dot"></div>
             <span class="node-label">Guatajiagua</span>
@@ -411,11 +433,8 @@
             <span class="node-label">Yamabal</span>
         </div>
 
-        <!-- Vehículos infinitos -->
-        <!-- El path en CSS está configurado para seguir el triángulo -->
-        <div class="infinite-vehicle" style="animation-delay: 0s;"></div>
-        <div class="infinite-vehicle" style="animation-delay: -3.3s;"></div>
-        <div class="infinite-vehicle" style="animation-delay: -6.6s;"></div>
+        <!-- Vehículos inyectados por JS -->
+        <div id="sim-vehicles"></div>
     </div>
 </div>
 </section>
@@ -670,87 +689,164 @@
 <script src="layout.js"></script>
 <script src="script.js"></script>
 
-<!-- SCRIPT PARA EL RADAR EN TIEMPO REAL -->
+<!-- SCRIPT PARA LOS MAPAS -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    const liveVehiclesContainer = document.getElementById('live-vehicles');
+    // Coordenadas exactas en un lienzo de 100x100 (porcentajes)
     const nodes = {
-        guat: { x: 400, y: 75 },  // Coordenadas SVG
-        smg:  { x: 680, y: 400 },
-        yam:  { x: 120, y: 400 }
+        guat: { x: 50, y: 15 },
+        smg:  { x: 80, y: 85 },
+        yam:  { x: 20, y: 85 }
     };
 
-    // Definición de Rutas: [origen, destino, duración en minutos, color]
+    // Definición de rutas (puntos por los que pasa y tiempo total)
     const routes = [
-        { id: 'guat-smg', start: 'guat', end: 'smg', duration: 45, color: 'blue' },
-        { id: 'guat-yam', start: 'guat', end: 'yam', duration: 30, color: 'blue' },
-        { id: 'smg-guat', start: 'smg', end: 'guat', duration: 45, color: 'green' },
-        { id: 'smg-yam', start: 'smg', end: 'yam', duration: 40, color: 'green' },
-        { id: 'yam-smg', start: 'yam', end: 'smg', duration: 40, color: 'yellow' },
-        // Para la ruta con parada, simplificamos el trazo directo para el radar visual
-        { id: 'yam-guat', start: 'yam', end: 'guat', duration: 85, color: 'yellow' } 
+        { name: 'Guatajiagua -> San Miguel', path: ['guat', 'smg'], duration: 45, color: 'blue' },
+        { name: 'Guatajiagua -> Yamabal', path: ['guat', 'yam'], duration: 30, color: 'blue' },
+        { name: 'San Miguel -> Guatajiagua', path: ['smg', 'guat'], duration: 45, color: 'green' },
+        { name: 'San Miguel -> Yamabal', path: ['smg', 'yam'], duration: 40, color: 'green' },
+        { name: 'San Miguel -> Guatajiagua -> Yamabal', path: ['smg', 'guat', 'yam'], duration: 85, color: 'green' },
+        { name: 'Yamabal -> San Miguel', path: ['yam', 'smg'], duration: 40, color: 'yellow' },
+        { name: 'Yamabal -> San Miguel -> Guatajiagua', path: ['yam', 'smg', 'guat'], duration: 85, color: 'yellow' }
     ];
 
-    // Crear elementos HTML para los vehículos
-    routes.forEach(route => {
-        const el = document.createElement('div');
-        el.className = `vehicle ${route.color}`;
-        el.id = route.id;
-        el.style.display = 'none'; // Oculto por defecto
-        liveVehiclesContainer.appendChild(el);
-    });
-
-    function updateRadar() {
-        const now = new Date();
-        const currentHour = now.getHours();
-        const currentMinute = now.getMinutes();
-        
-        // Convertir hora actual a minutos totales (Ej: 07:30 = 7 * 60 + 30 = 450)
-        const nowInMinutes = currentHour * 60 + currentMinute;
-
-        // Ventana operativa: 7:00 AM (420 mins) a 4:00 PM (960 mins)
-        if (nowInMinutes < 420 || nowInMinutes > 960) {
-            // Fuera de horario: ocultar todos
-            routes.forEach(route => document.getElementById(route.id).style.display = 'none');
-            return;
+    // Función matemática para calcular la posición en una ruta con múltiples puntos
+    function getPositionOnPath(path, progress) {
+        let totalDist = 0;
+        let segments = [];
+        for (let i = 0; i < path.length - 1; i++) {
+            const p1 = nodes[path[i]];
+            const p2 = nodes[path[i+1]];
+            const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+            segments.push({ p1, p2, dist });
+            totalDist += dist;
         }
 
-        routes.forEach(route => {
-            const el = document.getElementById(route.id);
-            let isActive = false;
+        const targetDist = totalDist * progress;
+        let currentDist = 0;
 
-            // Revisar si un micro salió en la última hora (o si sigue en camino)
-            // Los micros salen cada hora exacta (7:00, 8:00, 9:00...)
-            // Calculamos cuántos minutos han pasado desde la última salida
-            const lastDepartureHour = Math.floor((nowInMinutes - (nowInMinutes % 60)) / 60);
-            const departureTime = lastDepartureHour * 60; 
-            const minutesInTransit = nowInMinutes - departureTime;
-
-            if (minutesInTransit >= 0 && minutesInTransit <= route.duration) {
-                isActive = true;
-                const progress = minutesInTransit / route.duration;
-
-                // Interpolación lineal de posición
-                const startNode = nodes[route.start];
-                const endNode = nodes[route.end];
-                
-                const currentX = startNode.x + (endNode.x - startNode.x) * progress;
-                const currentY = startNode.y + (endNode.y - startNode.y) * progress;
-
-                // Actualizar posición (convertimos a % para que sea responsive)
-                // El SVG es 800x500
-                el.style.left = `${(currentX / 800) * 100}%`;
-                el.style.top = `${(currentY / 500) * 100}%`;
-                el.style.display = 'block';
-            } else {
-                el.style.display = 'none';
+        for (let seg of segments) {
+            if (currentDist + seg.dist >= targetDist) {
+                const segProgress = (targetDist - currentDist) / seg.dist;
+                const x = seg.p1.x + (seg.p2.x - seg.p1.x) * segProgress;
+                const y = seg.p1.y + (seg.p2.y - seg.p1.y) * segProgress;
+                return { x, y };
             }
-        });
+            currentDist += seg.dist;
+        }
+        return nodes[path[path.length - 1]];
     }
 
-    // Ejecutar cada 5 segundos para que se mueva suavemente
-    setInterval(updateRadar, 5000);
-    updateRadar(); // Ejecución inicial
+    function formatTime(minutesTotal) {
+        let h = Math.floor(minutesTotal / 60) % 24;
+        let m = Math.floor(minutesTotal % 60);
+        let ampm = h >= 12 && h < 24 ? 'PM' : 'AM';
+        h = h % 12;
+        h = h ? h : 12; // la hora 0 es 12
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
+    }
+
+    // ==========================================
+    // 1. RADAR EN TIEMPO REAL
+    // ==========================================
+    const liveContainer = document.getElementById('live-vehicles');
+    
+    function updateLiveRadar() {
+        const now = new Date();
+        // Para probar, descomenta esto y pon una hora:
+        // now.setHours(8, 20, 0); 
+
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        const nowInMinutes = currentHour * 60 + currentMinute;
+
+        liveContainer.innerHTML = ''; // Limpiamos los vehículos del frame anterior
+
+        // Si estamos fuera de horario (7am a 4pm), no mostramos nada
+        if (nowInMinutes < 420 || nowInMinutes > 960) return;
+
+        // Revisamos salidas de las últimas 2 horas (por si hay rutas largas de 85 min)
+        for (let h = Math.max(7, currentHour - 2); h <= currentHour; h++) {
+            const depMin = h * 60;
+            
+            routes.forEach(route => {
+                const arrivalMin = depMin + route.duration;
+                
+                // Si el bus ya salió y aún no llega
+                if (nowInMinutes >= depMin && nowInMinutes <= arrivalMin) {
+                    const progress = (nowInMinutes - depMin) / route.duration;
+                    const pos = getPositionOnPath(route.path, progress);
+                    
+                    const el = document.createElement('div');
+                    el.className = `vehicle ${route.color}`;
+                    el.style.left = `${pos.x}%`;
+                    el.style.top = `${pos.y}%`;
+                    
+                    // Tooltip con info
+                    const tooltip = `
+                        <div class="vehicle-tooltip">
+                            <strong>Micro de las ${h}:00</strong>
+                            <div>Ruta: ${route.name}</div>
+                            <div>Salida: ${formatTime(depMin)}</div>
+                            <div>Llegada: ${formatTime(arrivalMin)}</div>
+                        </div>
+                    `;
+                    el.innerHTML = tooltip;
+                    liveContainer.appendChild(el);
+                }
+            });
+        }
+    }
+    
+    setInterval(updateLiveRadar, 1000); // Actualiza cada segundo
+    updateLiveRadar(); // Ejecución inicial
+
+    // ==========================================
+    // 2. SIMULACIÓN INFINITA (ACELERADA)
+    // ==========================================
+    const simContainer = document.getElementById('sim-vehicles');
+    const simClock = document.getElementById('sim-clock');
+    
+    let simTime = 7 * 60; // Empezamos a las 7:00 AM (420 minutos)
+
+    function updateSimulation() {
+        // Avanzamos el tiempo. 1 hora real = 60 frames = 1 minuto simulado por frame.
+        simTime += 1; 
+        
+        // Si pasan las 4pm + 2 horas (para que terminen los viajes), volvemos a las 7am
+        if (simTime > 960 + 120) simTime = 420; 
+
+        const h = Math.floor(simTime / 60);
+        const m = Math.floor(simTime % 60);
+        simClock.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+
+        simContainer.innerHTML = '';
+
+        // Revisamos todas las salidas del día
+        for (let hr = 7; hr <= 15; hr++) {
+            const depMin = hr * 60;
+            
+            if (simTime >= depMin && simTime <= depMin + 120) {
+                routes.forEach(route => {
+                    if (simTime >= depMin && simTime <= depMin + route.duration) {
+                        const progress = (simTime - depMin) / route.duration;
+                        const pos = getPositionOnPath(route.path, progress);
+                        
+                        const el = document.createElement('div');
+                        el.className = `vehicle ${route.color}`;
+                        el.style.left = `${pos.x}%`;
+                        el.style.top = `${pos.y}%`;
+                        // No tooltip en simulación para no saturar
+                        simContainer.appendChild(el);
+                    }
+                });
+            }
+        }
+        requestAnimationFrame(updateSimulation);
+    }
+    
+    // Iniciar simulación
+    requestAnimationFrame(updateSimulation);
 });
 </script>
 </body>
