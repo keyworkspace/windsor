@@ -17,7 +17,7 @@
     background-size: cover; background-position: center; background-attachment: fixed; 
 }
 
-/* Contenedores por Sede */
+/* Contenedores por Sede (Tablas) */
 .sede-routes-container {
     max-width: 1000px;
     margin: 0 auto;
@@ -54,26 +54,17 @@
 .badge-smg { background: rgba(50, 217, 122, 0.15); color: var(--green-dark); }
 .badge-yam { background: rgba(242, 172, 41, 0.15); color: var(--yellow); }
 
-/* Grid de Rutas por Sede */
 .routes-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
 }
-
 .route-card {
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.route-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-    border-color: var(--blue);
-}
-
 .route-card-header {
     padding: 20px 24px;
     background: var(--cream);
@@ -87,7 +78,6 @@
     font-size: 16px;
     font-weight: 700;
     margin: 0;
-    letter-spacing: -0.02em;
 }
 .badge-direct {
     font-family: var(--sans);
@@ -111,12 +101,7 @@
     background: rgba(242, 172, 41, 0.15);
     color: var(--yellow);
 }
-
-.route-card-body {
-    padding: 24px;
-}
-
-/* Visualización del Trayecto */
+.route-card-body { padding: 24px; }
 .route-path {
     display: flex;
     align-items: center;
@@ -148,7 +133,6 @@
 .route-path .arrow.stop { background: repeating-linear-gradient(90deg, var(--line), var(--line) 4px, transparent 4px, transparent 8px); }
 .route-path .arrow.stop::after { border-left-color: var(--line); }
 
-/* Tabla de Horarios */
 .schedule-table {
     width: 100%;
     border-collapse: collapse;
@@ -175,166 +159,115 @@
 .schedule-table td:last-child { text-align: right; font-weight: 600; color: var(--black); }
 
 /* =========================================================
-   ANIMACIONES DE RUTAS
+   NUEVAS ANIMACIONES (MAPA TRIANGULAR)
 ========================================================= */
-.animations-section {
+.map-section {
     background: var(--black);
-    padding: var(--space-section) 6vw;
-    color: var(--white);
+    padding: var(--space-section) 0;
     overflow: hidden;
+    color: var(--white);
 }
 
-.anim-title {
-    text-align: center;
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 20px;
-}
-.anim-subtitle {
-    text-align: center;
-    font-family: var(--body);
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 60px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* 1. Animación de Estado (Tiempo Real) */
-.real-time-map {
+.map-grid-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
     position: relative;
-    max-width: 700px;
-    height: 350px;
-    margin: 0 auto 80px;
-    border: 1px dashed rgba(255,255,255,0.2);
-    border-radius: var(--radius);
-    background: rgba(255,255,255,0.02);
+    height: 500px;
 }
 
-/* Nodos de las sedes */
+/* SVG Lines connecting nodes */
+.map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.map-line {
+    stroke: rgba(255,255,255,0.1);
+    stroke-width: 4;
+    stroke-dasharray: 8 8;
+}
+.map-line.active { stroke: rgba(255,255,255,0.3); }
+
+/* Nodes (Sedes) */
 .map-node {
     position: absolute;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    text-align: center;
     z-index: 10;
 }
-.map-node .node-dot {
-    width: 20px;
-    height: 20px;
+.node-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
     background: var(--white);
     border: 4px solid var(--black);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--white);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
 }
-.map-node span {
+.node-label {
     font-family: var(--sans);
     font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    white-space: nowrap;
 }
-/* Posiciones de las sedes */
-.node-guata { top: 20%; left: 20%; }
-.node-smg { top: 70%; left: 80%; }
-.node-yam { top: 20%; left: 80%; }
 
-/* Líneas que conectan */
-.map-line {
+/* Posiciones exactas del triángulo */
+.node-guat { top: 15%; left: 50%; }
+.node-smg  { top: 80%; left: 85%; }
+.node-yam  { top: 80%; left: 15%; }
+
+.node-guat .node-dot { background: var(--blue); }
+.node-smg .node-dot { background: var(--green); }
+.node-yam .node-dot { background: var(--yellow); }
+
+/* Vehículos */
+.vehicle {
     position: absolute;
-    height: 2px;
-    background: rgba(255,255,255,0.1);
-    transform-origin: left center;
-    z-index: 1;
-}
-/* Línea Guatajiagua - San Miguel */
-.line-g-sm { top: 20%; left: 20%; width: 60%; transform: rotate(45deg); }
-/* Línea Guatajiagua - Yamabal */
-.line-g-yam { top: 20%; left: 20%; width: 60%; transform: rotate(0deg); }
-/* Línea San Miguel - Yamabal */
-.line-sm-yam { top: 20%; left: 80%; width: 50%; transform: rotate(90deg); }
-
-/* El micro animado (Simulación de tiempo real) */
-.micro {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    background: var(--blue);
-    border-radius: 50%;
-    box-shadow: 0 0 15px var(--blue);
-    z-index: 20;
-    /* Simula el movimiento de ida y vuelta en 10 segundos */
-    animation: travelPath 10s linear infinite;
-}
-/* Trayectoria simulada en el mapa */
-@keyframes travelPath {
-    0% { top: 20%; left: 20%; }    /* En Guatajiagua */
-    25% { top: 70%; left: 80%; }   /* Llegando a San Miguel */
-    50% { top: 20%; left: 80%; }   /* Llegando a Yamabal */
-    75% { top: 20%; left: 20%; }   /* Volviendo a Guatajiagua */
-    100% { top: 20%; left: 20%; }  /* Reinicio */
-}
-
-/* 2. Animación de Ruta Infinita (Línea de Tiempo) */
-.infinite-route-wrapper {
-    position: relative;
-    width: 100%;
-    height: 100px;
-    background: rgba(255,255,255,0.05);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    border: 1px solid rgba(255,255,255,0.1);
-}
-.infinite-track {
-    display: flex;
-    width: max-content;
-    animation: routeScroll 15s linear infinite;
-}
-.route-stop {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 0 40px;
-    font-family: var(--sans);
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--white);
-    white-space: nowrap;
-}
-.route-stop .dot {
     width: 16px;
     height: 16px;
-    background: var(--green);
     border-radius: 50%;
+    background: var(--white);
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    box-shadow: 0 0 15px currentColor;
+    transition: left 1s linear, top 1s linear; /* Suaviza el movimiento en tiempo real */
 }
-.route-stop.line {
-    flex: 1;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2) 10px, transparent 10px, transparent 20px);
-    min-width: 150px;
-    padding: 0;
-}
+.vehicle.blue { background: var(--blue); color: var(--blue); }
+.vehicle.green { background: var(--green); color: var(--green); }
+.vehicle.yellow { background: var(--yellow); color: var(--yellow); }
 
-@keyframes routeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+/* Animación Infinita CSS */
+@keyframes travel-triangle {
+    0% { offset-distance: 0%; }
+    33.33% { offset-distance: 33.33%; }
+    66.66% { offset-distance: 66.66%; }
+    100% { offset-distance: 100%; }
+}
+.infinite-vehicle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--white);
+    offset-path: path("M 400 75 L 680 400 L 120 400 Z");
+    animation: travel-triangle 10s linear infinite;
+    box-shadow: 0 0 10px var(--white);
 }
 
 @media (max-width: 900px) {
     .routes-grid { grid-template-columns: 1fr; }
     .sede-title-wrap h2 { font-size: 24px; }
-    .real-time-map { height: 250px; }
-    .line-g-sm { transform: rotate(55deg); }
-    .line-g-yam { transform: rotate(0deg); }
-    .line-sm-yam { transform: rotate(125deg); }
+    .map-grid-wrapper { height: 350px; }
+    .node-label { font-size: 9px; }
 }
 </style>
 </head>
@@ -363,8 +296,8 @@
 <h1>Conectividad <em>total.</em></h1>
 <div class="hero-bottom">
 <p>Sistema de transporte propio y gratuito para colaboradores y clientes. Operamos de <strong>07:00 AM a 04:00 PM</strong>, conectando nuestras tres sedes con salidas cada hora.</p>
-<a class="circle-button" href="#rutas">
-    <span>Ver Rutas</span>
+<a class="circle-button" href="#monitoreo">
+    <span>Ver Mapa</span>
     <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
 </a>
 </div>
@@ -397,26 +330,111 @@
 </div>
 </section>
 
-<!-- SISTEMA DE RUTAS -->
-<section class="section" id="rutas" style="background:var(--cream);">
+<!-- NUEVA SECCIÓN: MAPAS ANIMADOS -->
+<section class="map-section" id="monitoreo">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15);">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
+    <span>RADAR EN TIEMPO REAL</span>
+</div>
+<div class="container">
+
+    <div class="services-heading" style="padding-bottom: 0;">
+        <h2 style="color:var(--white);">Monitoreo de <span>Flota.</span></h2>
+        <p style="color:rgba(255,255,255,0.6);">Este mapa calcula la posición de los micros basándose en la hora actual de tu dispositivo. Si estás fuera del horario de 07:00 a 16:00, los vehículos aparecerán detenidos en sus sedes.</p>
+    </div>
+
+    <!-- MAPA 1: TIEMPO REAL -->
+    <div class="map-grid-wrapper" id="realtime-map">
+        <!-- SVG para las líneas -->
+        <svg class="map-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
+            <line x1="400" y1="75" x2="680" y2="400" class="map-line active" />
+            <line x1="680" y1="400" x2="120" y2="400" class="map-line active" />
+            <line x1="120" y1="400" x2="400" y2="75" class="map-line active" />
+        </svg>
+
+        <!-- Nodos (Sedes) -->
+        <div class="map-node node-guat">
+            <div class="node-dot"></div>
+            <span class="node-label">Guatajiagua</span>
+        </div>
+        <div class="map-node node-smg">
+            <div class="node-dot"></div>
+            <span class="node-label">San Miguel</span>
+        </div>
+        <div class="map-node node-yam">
+            <div class="node-dot"></div>
+            <span class="node-label">Yamabal</span>
+        </div>
+
+        <!-- Aquí el JS inyectará los vehículos -->
+        <div id="live-vehicles"></div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; font-family: var(--sans); font-size: 12px; color: rgba(255,255,255,0.5);">
+        * Basado en la hora actual de tu navegador.
+    </div>
+
+</div>
+</section>
+
+<!-- MAPA 2: ANIMACIÓN INFINITA -->
+<section class="map-section" style="padding-top: 0;">
+<div class="section-meta" style="color:var(--white); border-bottom-color:rgba(255,255,255,0.15);">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">03</span>
+    <span>FLUJO CONSTANTE</span>
+</div>
+<div class="container">
+    <div class="services-heading" style="padding-bottom: 0;">
+        <h2 style="color:var(--white);">Ciclo de <span>Rutas.</span></h2>
+        <p style="color:rgba(255,255,255,0.6);">Visualización infinita de cómo los vehículos recorren el triángulo operativo de Windsor.</p>
+    </div>
+
+    <div class="map-grid-wrapper">
+        <!-- SVG para las líneas -->
+        <svg class="map-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
+            <line x1="400" y1="75" x2="680" y2="400" class="map-line active" />
+            <line x1="680" y1="400" x2="120" y2="400" class="map-line active" />
+            <line x1="120" y1="400" x2="400" y2="75" class="map-line active" />
+        </svg>
+
+        <!-- Nodos (Sedes) -->
+        <div class="map-node node-guat">
+            <div class="node-dot"></div>
+            <span class="node-label">Guatajiagua</span>
+        </div>
+        <div class="map-node node-smg">
+            <div class="node-dot"></div>
+            <span class="node-label">San Miguel</span>
+        </div>
+        <div class="map-node node-yam">
+            <div class="node-dot"></div>
+            <span class="node-label">Yamabal</span>
+        </div>
+
+        <!-- Vehículos infinitos -->
+        <!-- El path en CSS está configurado para seguir el triángulo -->
+        <div class="infinite-vehicle" style="animation-delay: 0s;"></div>
+        <div class="infinite-vehicle" style="animation-delay: -3.3s;"></div>
+        <div class="infinite-vehicle" style="animation-delay: -6.6s;"></div>
+    </div>
+</div>
+</section>
+
+<!-- SISTEMA DE RUTAS (TABLAS) -->
+<section class="section" id="rutas" style="background:var(--cream); padding-top: var(--space-section);">
 <div class="section-meta">
-    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">04</span>
     <span>HORARIOS POR SEDE</span>
 </div>
 
 <div class="container">
-
-    <!-- ========================================== -->
-    <!-- SEDE GUATAJIAGUA (Colecturía) -->
-    <!-- ========================================== -->
+    <!-- SEDE GUATAJIAGUA -->
     <div class="sede-routes-container">
         <div class="sede-title-wrap">
             <span class="sede-badge badge-guat">Sede Central</span>
             <h2>Guatajiagua</h2>
         </div>
-
         <div class="routes-grid">
-            <!-- Ruta: Guatajiagua -> San Miguel -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia San Miguel</h3>
@@ -444,8 +462,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Ruta: Guatajiagua -> Yamabal -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia Yamabal</h3>
@@ -476,17 +492,13 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- SEDE SAN MIGUEL (Windsor Print) -->
-    <!-- ========================================== -->
+    <!-- SEDE SAN MIGUEL -->
     <div class="sede-routes-container">
         <div class="sede-title-wrap">
             <span class="sede-badge badge-smg">Sede San Miguel</span>
             <h2>San Miguel</h2>
         </div>
-
         <div class="routes-grid">
-            <!-- Ruta: San Miguel -> Guatajiagua -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia Guatajiagua</h3>
@@ -514,8 +526,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Ruta: San Miguel -> Yamabal -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia Yamabal</h3>
@@ -543,8 +553,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Ruta: San Miguel -> Guatajiagua -> Yamabal -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia Yamabal (Vía Guatajiagua)</h3>
@@ -577,17 +585,13 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- SEDE YAMABAL (Centro de Distribución) -->
-    <!-- ========================================== -->
+    <!-- SEDE YAMABAL -->
     <div class="sede-routes-container">
         <div class="sede-title-wrap">
             <span class="sede-badge badge-yam">Sede Yamabal</span>
             <h2>Yamabal</h2>
         </div>
-
         <div class="routes-grid">
-            <!-- Ruta: Yamabal -> San Miguel -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia San Miguel</h3>
@@ -615,8 +619,6 @@
                     </table>
                 </div>
             </div>
-
-            <!-- Ruta: Yamabal -> San Miguel -> Guatajiagua -->
             <div class="route-card">
                 <div class="route-card-header">
                     <h3>Hacia Guatajiagua (Vía San Miguel)</h3>
@@ -648,70 +650,7 @@
             </div>
         </div>
     </div>
-
 </div>
-</section>
-
-<!-- SECCIÓN DE ANIMACIONES -->
-<section class="animations-section">
-    <div class="container">
-        
-        <!-- Animación 1: Estado en Tiempo Real -->
-        <div class="anim-title">Monitoreo de Flota en Tiempo Real</div>
-        <div class="anim-subtitle">Visualización simulada del recorrido de las unidades entre las sedes. (Demostración visual).</div>
-        
-        <div class="real-time-map">
-            <!-- Nodos de las sedes -->
-            <div class="map-node node-guata">
-                <div class="node-dot" style="box-shadow: 0 0 0 2px var(--blue);"></div>
-                <span>Guatajiagua</span>
-            </div>
-            <div class="map-node node-smg">
-                <div class="node-dot" style="box-shadow: 0 0 0 2px var(--green);"></div>
-                <span>San Miguel</span>
-            </div>
-            <div class="map-node node-yam">
-                <div class="node-dot" style="box-shadow: 0 0 0 2px var(--yellow);"></div>
-                <span>Yamabal</span>
-            </div>
-
-            <!-- Líneas de conexión -->
-            <div class="map-line line-g-sm"></div>
-            <div class="map-line line-g-yam"></div>
-            <div class="map-line line-sm-yam"></div>
-
-            <!-- Micro animado -->
-            <div class="micro"></div>
-        </div>
-
-        <!-- Animación 2: Ruta Infinita -->
-        <div class="anim-title">Flujo de Rutas Windsor</div>
-        <div class="anim-subtitle">Diagrama infinito que representa la conectividad y el flujo constante de nuestras unidades.</div>
-        
-        <div class="infinite-route-wrapper">
-            <div class="infinite-track">
-                <!-- Bloque 1 -->
-                <div class="route-stop"><div class="dot" style="background:var(--blue);"></div> Guatajiagua</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--green);"></div> San Miguel</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--yellow);"></div> Yamabal</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--blue);"></div> Guatajiagua</div>
-                <div class="route-stop line"></div>
-                <!-- Bloque 2 (Duplicado para loop) -->
-                <div class="route-stop"><div class="dot" style="background:var(--blue);"></div> Guatajiagua</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--green);"></div> San Miguel</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--yellow);"></div> Yamabal</div>
-                <div class="route-stop line"></div>
-                <div class="route-stop"><div class="dot" style="background:var(--blue);"></div> Guatajiagua</div>
-                <div class="route-stop line"></div>
-            </div>
-        </div>
-
-    </div>
 </section>
 
 <!-- CTA FINAL -->
@@ -730,5 +669,89 @@
 
 <script src="layout.js"></script>
 <script src="script.js"></script>
+
+<!-- SCRIPT PARA EL RADAR EN TIEMPO REAL -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const liveVehiclesContainer = document.getElementById('live-vehicles');
+    const nodes = {
+        guat: { x: 400, y: 75 },  // Coordenadas SVG
+        smg:  { x: 680, y: 400 },
+        yam:  { x: 120, y: 400 }
+    };
+
+    // Definición de Rutas: [origen, destino, duración en minutos, color]
+    const routes = [
+        { id: 'guat-smg', start: 'guat', end: 'smg', duration: 45, color: 'blue' },
+        { id: 'guat-yam', start: 'guat', end: 'yam', duration: 30, color: 'blue' },
+        { id: 'smg-guat', start: 'smg', end: 'guat', duration: 45, color: 'green' },
+        { id: 'smg-yam', start: 'smg', end: 'yam', duration: 40, color: 'green' },
+        { id: 'yam-smg', start: 'yam', end: 'smg', duration: 40, color: 'yellow' },
+        // Para la ruta con parada, simplificamos el trazo directo para el radar visual
+        { id: 'yam-guat', start: 'yam', end: 'guat', duration: 85, color: 'yellow' } 
+    ];
+
+    // Crear elementos HTML para los vehículos
+    routes.forEach(route => {
+        const el = document.createElement('div');
+        el.className = `vehicle ${route.color}`;
+        el.id = route.id;
+        el.style.display = 'none'; // Oculto por defecto
+        liveVehiclesContainer.appendChild(el);
+    });
+
+    function updateRadar() {
+        const now = new Date();
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        
+        // Convertir hora actual a minutos totales (Ej: 07:30 = 7 * 60 + 30 = 450)
+        const nowInMinutes = currentHour * 60 + currentMinute;
+
+        // Ventana operativa: 7:00 AM (420 mins) a 4:00 PM (960 mins)
+        if (nowInMinutes < 420 || nowInMinutes > 960) {
+            // Fuera de horario: ocultar todos
+            routes.forEach(route => document.getElementById(route.id).style.display = 'none');
+            return;
+        }
+
+        routes.forEach(route => {
+            const el = document.getElementById(route.id);
+            let isActive = false;
+
+            // Revisar si un micro salió en la última hora (o si sigue en camino)
+            // Los micros salen cada hora exacta (7:00, 8:00, 9:00...)
+            // Calculamos cuántos minutos han pasado desde la última salida
+            const lastDepartureHour = Math.floor((nowInMinutes - (nowInMinutes % 60)) / 60);
+            const departureTime = lastDepartureHour * 60; 
+            const minutesInTransit = nowInMinutes - departureTime;
+
+            if (minutesInTransit >= 0 && minutesInTransit <= route.duration) {
+                isActive = true;
+                const progress = minutesInTransit / route.duration;
+
+                // Interpolación lineal de posición
+                const startNode = nodes[route.start];
+                const endNode = nodes[route.end];
+                
+                const currentX = startNode.x + (endNode.x - startNode.x) * progress;
+                const currentY = startNode.y + (endNode.y - startNode.y) * progress;
+
+                // Actualizar posición (convertimos a % para que sea responsive)
+                // El SVG es 800x500
+                el.style.left = `${(currentX / 800) * 100}%`;
+                el.style.top = `${(currentY / 500) * 100}%`;
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'none';
+            }
+        });
+    }
+
+    // Ejecutar cada 5 segundos para que se mueva suavemente
+    setInterval(updateRadar, 5000);
+    updateRadar(); // Ejecución inicial
+});
+</script>
 </body>
 </html>
