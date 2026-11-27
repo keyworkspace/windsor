@@ -259,12 +259,10 @@
     cursor: pointer;
 }
 
-/* ELIMINAMOS LA TRANSICIÓN EN EL SIMULADOR PARA QUE NO SE QUEDEN EN EL CENTRO */
 #sim-vehicles .vehicle {
-    transition: none !important; 
+    transition: none !important; /* Sin transición para el simulador */
 }
 
-/* El punto visual interno */
 .vehicle-dot {
     width: 16px;
     height: 16px;
@@ -274,7 +272,7 @@
 .vehicle.green .vehicle-dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
 .vehicle.yellow .vehicle-dot { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
 
-/* Tooltip (Anti-parpadeo) */
+/* Tooltip */
 .vehicle-tooltip {
     position: absolute;
     bottom: 120%;
@@ -318,17 +316,71 @@
     transform: translateX(-50%) translateY(0);
 }
 
-/* Reloj de simulación */
+/* Controles de Simulación */
+.sim-controls-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
 .sim-clock-wrap {
     text-align: center; 
     color: var(--white); 
     font-family: var(--sans); 
-    margin-bottom: 20px;
 }
 .sim-clock-val {
     color: var(--green); 
     font-weight: 800; 
-    font-size: 24px;
+    font-size: 28px;
+    display: inline-block;
+    min-width: 80px;
+}
+
+/* Slider de Velocidad */
+.speed-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.speed-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grey-dark);
+}
+.speed-slider {
+    -webkit-appearance: none;
+    width: 150px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    outline: none;
+}
+.speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--green);
+}
+.speed-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--green);
+    border: none;
 }
 
 @media (max-width: 900px) {
@@ -444,11 +496,19 @@
 <div class="container" style="max-width: 1000px; margin: 0 auto;">
     <div class="services-heading" style="padding-bottom: 0; text-align: center; display: block;">
         <h2 style="color:var(--white);">Ciclo de <span>Operaciones.</span></h2>
-        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Un día completo de operaciones acelerado. Observa cómo todos los micros salen de las sedes y recorren sus rutas.</p>
+        <p style="color:rgba(255,255,255,0.6); max-width: 600px; margin: 20px auto;">Visualización del flujo diario. Ajusta la velocidad con el control deslizante para ver los detalles de cada ruta.</p>
     </div>
 
-    <div class="sim-clock-wrap">
-        Hora simulada: <span id="sim-clock" class="sim-clock-val">07:00</span>
+    <!-- Controles -->
+    <div class="sim-controls-wrap">
+        <div class="sim-clock-wrap">
+            Hora simulada: <span id="sim-clock" class="sim-clock-val">07:00</span>
+        </div>
+        <div class="speed-slider-container">
+            <span class="speed-label">Lento</span>
+            <input type="range" id="speed-slider" class="speed-slider" min="0.1" max="3" step="0.1" value="1">
+            <span class="speed-label">Rápido</span>
+        </div>
     </div>
 
     <div class="map-grid-wrapper">
@@ -795,7 +855,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const currentlyActiveKeys = new Set();
 
-        if (nowInMinutes >= 420 && nowInMinutes <= 1020) { // 7:00 AM a 5:00 PM
+        if (nowInMinutes >= 420 && nowInMinutes <= 1020) {
             for (let h = 7; h <= currentHour; h++) {
                 const depMin = h * 60;
                 routes.forEach(route => {
@@ -844,19 +904,24 @@ document.addEventListener("DOMContentLoaded", () => {
     updateLiveRadar();
 
     // ==========================================
-    // 2. SIMULACIÓN INFINITA (CICLO DE OPERACIONES)
+    // 2. SIMULACIÓN INFINITA (CON CONTROL DE VELOCIDAD)
     // ==========================================
     const simContainer = document.getElementById('sim-vehicles');
     const simClock = document.getElementById('sim-clock');
+    const speedSlider = document.getElementById('speed-slider');
     const simVehicles = new Map(); 
     
     let simTime = 420; // 7:00 AM
+    let simSpeed = 1; // Multiplicador base
+
+    // Actualizar velocidad cuando el usuario mueve el slider
+    speedSlider.addEventListener('input', (e) => {
+        simSpeed = parseFloat(e.target.value);
+    });
 
     function updateSimulation() {
-        // Aumentamos el tiempo. 
-        // 1 frame = 2 minutos simulados. 
-        // 600 minutos (10 horas) / 2 = 300 frames = 5 segundos reales por día.
-        simTime += 2; 
+        // El avance del tiempo depende de la velocidad seleccionada
+        simTime += (1 * simSpeed); 
         
         if (simTime > 1020) simTime = 420; // Loop a las 5:00 PM
 
@@ -885,7 +950,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         simVehicles.set(key, el);
                     }
                     
-                    // Aplicar posiciones
                     el.style.left = `${pos.x}%`;
                     el.style.top = `${pos.y}%`;
                 }
