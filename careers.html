@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Windsor · Careers</title>
+<meta content="Buscamos mentes creativas y técnicas. Únete al sistema Windsor. Revisa nuestras posiciones abiertas y beneficios." name="description">
+<link href="assets/favicon.png" rel="icon" type="image/png">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<style>
+/* Estilos específicos para Careers */
+.hero-bg-careers { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/feliz.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.job-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    text-decoration: none;
+    color: var(--black);
+}
+
+.job-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-color: var(--blue);
+}
+
+.job-info h3 {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+.job-tags {
+    display: flex;
+    gap: 10px;
+    font-family: var(--body);
+    font-size: 13px;
+    color: var(--grey-dark);
+}
+
+.job-tags span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.job-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.job-card:hover .job-arrow {
+    background: var(--blue);
+}
+.job-card:hover .job-arrow img {
+    filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px) {
+    .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .job-arrow { display: none; }
+}
+</style>
+</head>
+<body class="">
+
+<!-- PRELOADER -->
+<div class="preloader">
+<div class="preloader-logo">W</div>
+<div class="preloader-line"><span></span></div>
+<div class="preloader-text">WINDSOR</div>
+</div>
+
+<!-- HEADER INYECTADO POR LAYOUT.JS -->
+<div id="site-header"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero hero-bg-careers">
+<div class="hero-noise"></div>
+<div class="hero-topline">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / CAREERS</span>
+    <span style="display: flex; align-items: center; gap: 10px;">TALENTO</span>
+</div>
+<div class="hero-content">
+<h1>Construí el <em>sistema.</em></h1>
+<div class="hero-bottom">
+<p>No buscamos empleados, buscamos arquitectos de sistemas. Si te apasiona la precisión, la tecnología y el diseño sin ego, este es tu lugar.</p>
+<a class="circle-button" href="#posiciones">
+    <span>Ver Vacantes</span>
+    <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
+</a>
+</div>
+</div>
+<div class="hero-marquee">
+<div class="marquee-track">
+    <!-- BLOQUE 1 -->
+    <div class="marquee-content">
+        <span>CERO EGO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PRECISIÓN APLICADA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>TRABAJO REMOTO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CULTURA SISTÉMICA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CERO EGO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PRECISIÓN APLICADA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>TRABAJO REMOTO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CULTURA SISTÉMICA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+    <!-- BLOQUE 2 (DUPLICADO) -->
+    <div class="marquee-content">
+        <span>CERO EGO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PRECISIÓN APLICADA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>TRABAJO REMOTO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CULTURA SISTÉMICA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CERO EGO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PRECISIÓN APLICADA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>TRABAJO REMOTO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>CULTURA SISTÉMICA</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- VACANTES -->
+<section class="section" id="posiciones" style="background:var(--cream);">
+<div class="section-meta">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
+    <span>POSICIONES ABIERTAS</span>
+</div>
+<div class="container">
+<div class="services-heading" style="padding-top:40px; padding-bottom: 0;">
+<h2>Roles que estamos <span>buscando.</span></h2>
+<p>Si tu perfil encaja con nuestra cultura de precisión, postulate. Evaluamos el portafolio y la capacidad de resolución de problemas, no los currículums tradicionales.</p>
+</div>
+
+<div class="jobs-grid">
+    <!-- Trabajo 1 -->
+    <a href="contacto.html" class="job-card" data-reveal="">
+        <div class="job-info">
+            <h3>Desarrollador Frontend Senior</h3>
+            <div class="job-tags">
+                <span>Remoto</span> · <span>Tiempo Completo</span> · <span>Tech</span>
+            </div>
+        </div>
+        <div class="job-arrow"><img src="assets/flechasinfondo.svg" alt="" style="width: 16px;"></div>
+    </a>
+
+    <!-- Trabajo 2 -->
+    <a href="contacto.html" class="job-card" data-reveal="">
+        <div class="job-info">
+            <h3>Diseñador UX/UI (Enfoque Sistémico)</h3>
+            <div class="job-tags">
+                <span>Híbrido (San Miguel)</span> · <span>Tiempo Completo</span> · <span>Diseño</span>
+            </div>
+        </div>
+        <div class="job-arrow"><img src="assets/flechasinfondo.svg" alt="" style="width: 16px;"></div>
+    </a>
+
+    <!-- Trabajo 3 -->
+    <a href="contacto.html" class="job-card" data-reveal="">
+        <div class="job-info">
+            <h3>Especialista en Operaciones (Windsor Print)</h3>
+            <div class="job-tags">
+                <span>Presencial (San Miguel)</span> · <span>Tiempo Completo</span> · <span>Producción</span>
+            </div>
+        </div>
+        <div class="job-arrow"><img src="assets/flechasinfondo.svg" alt="" style="width: 16px;"></div>
+    </a>
+
+    <!-- Trabajo 4 -->
+    <a href="contacto.html" class="job-card" data-reveal="">
+        <div class="job-info">
+            <h3>Logística y Distribución</h3>
+            <div class="job-tags">
+                <span>Presencial (Yamabal)</span> · <span>Medio Tiempo</span> · <span>Operaciones</span>
+            </div>
+        </div>
+        <div class="job-arrow"><img src="assets/flechasinfondo.svg" alt="" style="width: 16px;"></div>
+    </a>
+</div>
+</div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="section" style="background:var(--white);">
+<div class="section-meta">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">02</span>
+    <span>POR QUÉ WINDSOR</span>
+</div>
+<div class="container">
+<div class="principles-grid" style="margin-top: 0 !important;">
+    <div data-reveal="">
+        <span>01</span>
+        <h3>Movilidad Gratuita</h3>
+        <p>Contamos con transporte propio que conecta las sedes de Guatajiagua, San Miguel y Yamabal sin costo para nuestros colaboradores.</p>
+    </div>
+    <div data-reveal="">
+        <span>02</span>
+        <h3>Equipamiento Pro</h3>
+        <p>No escatimamos en herramientas. Si necesitás hardware o software para hacer tu trabajo mejor, lo gestionamos.</p>
+    </div>
+    <div data-reveal="">
+        <span>03</span>
+        <h3>Sin Micro-management</h3>
+        <p>El sistema funciona. No tenemos jefes mirando por encima de tu hombro; confiamos en el criterio y la responsabilidad de cada uno.</p>
+    </div>
+    <div data-reveal="">
+        <span>04</span>
+        <h3>Crecimiento Real</h3>
+        <p>Priorizamos el talento interno. Los proyectos de la ReIncubadora y Windsor Scale son el campo de entrenamiento perfecto.</p>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cide-link section">
+<div class="container">
+<h2><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> ¿No ves tu rol ideal? <span>Escribinos igual.</span></h2>
+<p>Windsor está en constante expansión. Si sos bueno en lo que hacés y creés que podés sumar valor al sistema, envianos tu portafolio.</p>
+<a class="hook-button" href="contacto.html">Enviar Portafolio <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-sm icon-white" alt=""></span></a>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER INYECTADO POR LAYOUT.JS -->
+<div id="site-footer"></div>
+
+<script src="layout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
