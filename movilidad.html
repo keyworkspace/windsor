@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Windsor · Movilidad y Transporte</title>
+<meta content="Información sobre el sistema de transporte gratuito de Windsor entre sus sedes en Morazán y San Miguel." name="description">
+<link href="assets/favicon.png" rel="icon" type="image/png">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<style>
+/* Estilos específicos para Movilidad */
+.hero-bg-movilidad { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/tech.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+
+.route-container {
+    max-width: 900px;
+    margin: 40px auto 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px;
+}
+
+.route-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--line);
+    margin-bottom: 30px;
+}
+
+.route-cities {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--sans);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.route-line {
+    flex: 1;
+    height: 2px;
+    background: var(--blue);
+    position: relative;
+}
+
+.route-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--blue);
+}
+
+.route-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.route-info-block h4 {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.route-info-block p {
+    font-family: var(--body);
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.route-schedule {
+    list-style: none;
+    background: var(--cream);
+    padding: 20px;
+    border-radius: var(--radius-sm);
+}
+
+.route-schedule li {
+    font-family: var(--body);
+    font-size: 14px;
+    color: var(--black);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+}
+.route-schedule li:last-child { border-bottom: none; }
+.route-schedule li strong { font-family: var(--sans); font-weight: 700; }
+
+@media (max-width: 800px) {
+    .route-details { grid-template-columns: 1fr; }
+    .route-cities { font-size: 18px; }
+    .route-container { padding: 24px; }
+}
+</style>
+</head>
+<body class="">
+
+<!-- PRELOADER -->
+<div class="preloader">
+<div class="preloader-logo">W</div>
+<div class="preloader-line"><span></span></div>
+<div class="preloader-text">WINDSOR</div>
+</div>
+
+<!-- HEADER INYECTADO POR LAYOUT.JS -->
+<div id="site-header"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero hero-bg-movilidad">
+<div class="hero-noise"></div>
+<div class="hero-topline">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> WINDSOR / MOVILIDAD</span>
+    <span style="display: flex; align-items: center; gap: 10px;">TRANSPORTE</span>
+</div>
+<div class="hero-content">
+<h1>Conectividad <em>total.</em></h1>
+<div class="hero-bottom">
+<p>Para nosotros, la distancia no es un obstáculo. Contamos con un sistema de transporte propio y gratuito para colaboradores y clientes entre todas nuestras sedes.</p>
+<a class="circle-button" href="#rutas">
+    <span>Ver Rutas</span>
+    <strong><img src="assets/flechasinfondo.svg" class="icon-white" alt="" style="width: 24px; height: 24px;"></strong>
+</a>
+</div>
+</div>
+<div class="hero-marquee">
+<div class="marquee-track">
+    <!-- BLOQUE 1 -->
+    <div class="marquee-content">
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+    <!-- BLOQUE 2 (DUPLICADO) -->
+    <div class="marquee-content">
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>100% GRATUITO</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA EMPLEADOS</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>PARA CLIENTES</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+        <span>COBERTURA ORIENTE</span> <b><svg class="svg-icon svg-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z"></path></svg></b>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- RUTAS Y HORARIOS -->
+<section class="section" id="rutas" style="background:var(--cream);">
+<div class="section-meta">
+    <span><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt="">01</span>
+    <span>EL SISTEMA DE TRANSPORTE</span>
+</div>
+<div class="container">
+<div class="services-heading" style="padding-top:40px; padding-bottom: 0;">
+<h2>Rutas inter-sedes <span>sin costo.</span></h2>
+<p>Nuestra flota interna conecta los puntos neurálgicos de la empresa. El servicio está disponible exclusivamente para el personal de Windsor y clientes que tengan una reunión agendada en alguna de las sedes.</p>
+</div>
+
+<!-- Ruta 1 -->
+<div class="route-container" data-reveal="">
+    <div class="route-header">
+        <div class="route-cities">
+            <span>Guatajiagua</span>
+            <div class="route-line"></div>
+            <span>San Miguel</span>
+        </div>
+        <span class="sede-tag" style="margin:0;">Ruta Principal</span>
+    </div>
+    <div class="route-details">
+        <div class="route-info-block">
+            <h4>Información del Trayecto</h4>
+            <p>Salida desde la Colecturía Windsor (Sede Central) hacia Windsor Print. El viaje tiene una duración aproximada de 45 minutos.</p>
+            <p><strong>Importante:</strong> Los colaboradores deben presentar su credencial interna. Los clientes deben mostrar el correo de confirmación de su cita.</p>
+        </div>
+        <div class="route-info-block">
+            <h4>Horarios de Salida</h4>
+            <ul class="route-schedule">
+                <li><span>Ida (Guatajiagua a San Miguel)</span> <strong>07:00 AM</strong></li>
+                <li><span>Retorno (San Miguel a Guatajiagua)</span> <strong>05:00 PM</strong></li>
+                <li><span>Viaje Extra (Mediodía)</span> <strong>12:30 PM</strong></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Ruta 2 -->
+<div class="route-container" data-reveal="">
+    <div class="route-header">
+        <div class="route-cities">
+            <span>Guatajiagua</span>
+            <div class="route-line" style="background: var(--green);"></div>
+            <span>Yamabal</span>
+        </div>
+        <span class="sede-tag" style="margin:0; background: rgba(50, 217, 122, 0.15); color: var(--green-dark);">Ruta de Distribución</span>
+    </div>
+    <div class="route-details">
+        <div class="route-info-block">
+            <h4>Información del Trayecto</h4>
+            <p>Conecta la Sede Central con el Centro de Distribución Windsor. Esta ruta está diseñada principalmente para el personal de logística y despacho de materiales.</p>
+            <p><strong>Nota:</strong> El espacio para pasajeros es limitado debido a la carga. Se requiere reserva previa con el área de operaciones.</p>
+        </div>
+        <div class="route-info-block">
+            <h4>Horarios de Salida</h4>
+            <ul class="route-schedule">
+                <li><span>Ida (Guatajiagua a Yamabal)</span> <strong>06:30 AM</strong></li>
+                <li><span>Retorno (Yamabal a Guatajiagua)</span> <strong>04:30 PM</strong></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cide-link section">
+<div class="container">
+<h2><img src="assets/corchetesabiertos.svg" class="corchete-icon" alt=""> ¿Necesitás coordinar transporte? <span>Contactá a logística.</span></h2>
+<p>Si sos cliente y necesitás transporte para una visita a nuestras sedes, o si sos colaborador y tenés dudas sobre las rutas, escribinos.</p>
+<a class="hook-button" href="contacto.html">Solicitar Transporte <span aria-hidden="true" class="arrow-icon"><img src="assets/flechasinfondo.svg" class="icon-sm icon-white" alt=""></span></a>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER INYECTADO POR LAYOUT.JS -->
+<div id="site-footer"></div>
+
+<script src="layout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
