@@ -799,3 +799,68 @@ body.page-contact .header-actions { display: none; }
     .marquee-box h3 { font-size: 15px; }
     .marquee-box .box-link-text { font-size: 9px; }
 }
+/* =========================================================
+   14. ESTILOS PARA PAQUETES Y COLECTURÍA
+========================================================= */
+
+/* Fondos de Hero */
+.hero-bg-paquetes { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/investigacion.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+.hero-bg-colecturia { 
+    background-image: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.95)), url('assets/caja.png'); 
+    background-size: cover; background-position: center; background-attachment: fixed; 
+}
+
+/* Grid de Paquetes */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+.pricing-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+}
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: var(--blue);
+}
+.pricing-card.highlight {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+    transform: scale(1.02);
+}
+.pricing-card.highlight:hover {
+    transform: scale(1.02) translateY(-5px);
+    box-shadow: 0 20px 40px rgba(10,10,12,0.3);
+}
+.pricing-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+.pricing-card.highlight .pricing-header { border-bottom-color: rgba(255,255,255,0.1); }
+.pkg-name {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 10px;
+}
