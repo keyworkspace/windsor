@@ -389,6 +389,71 @@
     .node-label { font-size: 9px; }
     .node-dot { width: 16px; height: 16px; border-width: 2px; }
 }
+
+/* ================= DISEÑO RESPONSIVO / REFINADO ================= */
+:root { --mob-accent:#0583f2; }
+.hero-bg-movilidad { background-attachment:scroll; }
+.hero-bg-movilidad .hero-content { max-width:1320px; margin-inline:auto; padding-inline:clamp(22px,5vw,80px); }
+.hero-bg-movilidad .hero-bottom { align-items:flex-end; gap:clamp(28px,5vw,90px); }
+.hero-bg-movilidad .hero-bottom p { max-width:680px; font-size:clamp(16px,1.5vw,20px); line-height:1.7; }
+.map-section { padding:clamp(48px,5vw,80px) clamp(18px,4vw,60px); }
+.map-section + .map-section { padding-top:24px; }
+.map-section .container { max-width:1280px!important; }
+.map-section .section-meta { max-width:1280px!important; margin-bottom:clamp(24px,3vw,42px)!important; }
+.map-section .services-heading h2 { font-size:clamp(30px,4vw,48px); letter-spacing:-.045em; }
+.map-section .services-heading p { margin-top:12px!important; }
+.map-grid-wrapper { width:min(100%,620px); max-width:620px; aspect-ratio:1.18/1; margin:28px auto 0; background:radial-gradient(ellipse at center,rgba(255,255,255,.045),rgba(255,255,255,.012)); border-radius:22px; border-color:rgba(255,255,255,.12); }
+.node-guat { top:17%;left:50%; } .node-smg { top:78%;left:82%; } .node-yam { top:78%;left:18%; }
+.node-dot { width:18px;height:18px;margin-bottom:8px; }
+.node-label { font-size:clamp(10px,1vw,12px); letter-spacing:.08em; }
+.vehicles-container { position:absolute;inset:0; }
+.sim-controls-wrap { width:min(100%,620px); margin:24px auto 0; padding:16px 20px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; border:1px solid rgba(255,255,255,.14); border-radius:16px; background:rgba(255,255,255,.045); }
+.sim-clock-wrap { font-size:14px; letter-spacing:.03em; }
+.sim-clock-val { font-size:24px; font-weight:800; margin-left:8px; }
+.speed-slider-container { flex:1; min-width:200px; }
+.speed-slider { width:100%; }
+.sim-actions { display:flex; gap:8px; }
+.sim-actions button { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:white; padding:9px 15px; border-radius:999px; cursor:pointer; font:inherit; transition:.2s; }
+.sim-actions button:hover { background:rgba(255,255,255,.16); }
+#rutas { padding:clamp(48px,6vw,90px) clamp(16px,3vw,44px)!important; }
+#rutas > .container { max-width:1320px; }
+#rutas .section-meta { margin-bottom:32px!important; }
+.sede-routes-container { max-width:none; padding:clamp(26px,3vw,40px) 0; }
+.sede-title-wrap { gap:14px; margin-bottom:22px; flex-wrap:wrap; }
+.sede-title-wrap h2 { font-size:clamp(26px,3vw,38px); }
+.routes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+.route-card { border-radius:18px; box-shadow:0 8px 28px rgba(15,20,30,.035); transition:transform .2s,box-shadow .2s; }
+.route-card:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(15,20,30,.08); }
+.route-card-header { padding:16px 20px; gap:12px; flex-wrap:wrap; }
+.route-card-header h3 { font-size:15px; line-height:1.4; }
+.route-card-body { padding:18px 20px; }
+.route-path { flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:12px; }
+.route-path .arrow { min-width:20px; }
+.schedule-table { font-size:13px; }
+.schedule-table th { padding:8px 0; }
+.schedule-table td { padding:8px 0; }
+/* Tabla de salidas compacta, sin ocupar altura innecesaria */
+.schedule-table tbody { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+.schedule-table tbody tr { display:flex;flex-direction:column; padding:8px 10px; border:1px solid rgba(0,0,0,.055); border-radius:10px; margin:5px 4px 0 0; background:rgba(255,255,255,.55); }
+.schedule-table tbody td { border:0!important; padding:2px 0!important; text-align:left!important; }
+.schedule-table tbody td:first-child { font-weight:800; color:#111; }
+.schedule-table tbody td:last-child { font-size:11px; color:#646464; font-weight:500; }
+.schedule-table thead { display:none; }
+.cide-link.section { padding:clamp(40px,5vw,70px) clamp(18px,4vw,60px); }
+@media(max-width:1000px){ .routes-grid{grid-template-columns:1fr;} .map-grid-wrapper{aspect-ratio:1.1/1;} }
+@media(max-width:600px){
+ .map-section { padding:38px 16px!important; }
+ .map-grid-wrapper { aspect-ratio:1/1; border-radius:14px; margin-top:22px; }
+ .node-guat { top:18%;left:50%; } .node-smg { top:79%;left:80%; } .node-yam { top:79%;left:20%; }
+ .node-label { font-size:9px;letter-spacing:.04em; }
+ .sim-controls-wrap { padding:14px; }
+ .sim-clock-wrap { width:100%; }
+ .speed-slider-container { min-width:100%; }
+ .schedule-table tbody { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .route-card-header,.route-card-body { padding:14px; }
+ .route-path .city { white-space:normal; }
+}
+
 </style>
 </head>
 <body class="">
@@ -509,6 +574,7 @@
             <input type="range" id="speed-slider" class="speed-slider" min="0.1" max="3" step="0.1" value="1">
             <span class="speed-label">Rápido</span>
         </div>
+        <div class="sim-actions"><button id="sim-toggle" type="button">Pausar</button><button id="sim-reset" type="button">Reiniciar</button></div>
     </div>
 
     <div class="map-grid-wrapper">
@@ -797,13 +863,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const routes = [
-        { id: 'guat-smg', name: 'Guatajiagua -> San Miguel', path: ['guat', 'smg'], duration: 45, color: 'blue' },
-        { id: 'guat-yam', name: 'Guatajiagua -> Yamabal', path: ['guat', 'yam'], duration: 30, color: 'blue' },
-        { id: 'smg-guat', name: 'San Miguel -> Guatajiagua', path: ['smg', 'guat'], duration: 45, color: 'green' },
-        { id: 'smg-yam', name: 'San Miguel -> Yamabal', path: ['smg', 'yam'], duration: 40, color: 'green' },
-        { id: 'smg-guat-yam', name: 'San Miguel -> Guatajiagua -> Yamabal', path: ['smg', 'guat', 'yam'], duration: 85, color: 'green' },
-        { id: 'yam-smg', name: 'Yamabal -> San Miguel', path: ['yam', 'smg'], duration: 40, color: 'yellow' },
-        { id: 'yam-smg-guat', name: 'Yamabal -> San Miguel -> Guatajiagua', path: ['yam', 'smg', 'guat'], duration: 85, color: 'yellow' }
+        { id: 'guat-smg', name: 'Guatajiagua -> San Miguel', path: ['guat', 'smg'], duration: 45, color: 'blue', offset: 0 },
+        { id: 'guat-yam', name: 'Guatajiagua -> Yamabal', path: ['guat', 'yam'], duration: 30, color: 'blue', offset: 30 },
+        { id: 'smg-guat', name: 'San Miguel -> Guatajiagua', path: ['smg', 'guat'], duration: 45, color: 'green', offset: 0 },
+        { id: 'smg-yam', name: 'San Miguel -> Yamabal', path: ['smg', 'yam'], duration: 40, color: 'green', offset: 20 },
+        { id: 'yam-smg', name: 'Yamabal -> San Miguel', path: ['yam', 'smg'], duration: 40, color: 'yellow', offset: 0 },
+        { id: 'yam-guat', name: 'Yamabal -> Guatajiagua', path: ['yam', 'guat'], duration: 30, color: 'yellow', offset: 30 }
     ];
 
     function getPositionOnPath(path, progress) {
@@ -841,132 +906,41 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
     }
 
-    // ==========================================
-    // 1. RADAR EN TIEMPO REAL
-    // ==========================================
+    // RADAR + SIMULADOR: misma fuente de horarios, con offsets reales.
     const liveContainer = document.getElementById('live-vehicles');
-    const activeVehicles = new Map(); 
-
-    function updateLiveRadar() {
-        const now = new Date();
-        const currentHour = now.getHours();
-        const currentMinute = now.getMinutes();
-        const nowInMinutes = currentHour * 60 + currentMinute;
-
-        const currentlyActiveKeys = new Set();
-
-        if (nowInMinutes >= 420 && nowInMinutes <= 1020) {
-            for (let h = 7; h <= currentHour; h++) {
-                const depMin = h * 60;
-                routes.forEach(route => {
-                    const arrivalMin = depMin + route.duration;
-                    if (nowInMinutes >= depMin && nowInMinutes <= arrivalMin) {
-                        const key = `${h}-${route.id}`;
-                        currentlyActiveKeys.add(key);
-                        
-                        const progress = (nowInMinutes - depMin) / route.duration;
-                        const pos = getPositionOnPath(route.path, progress);
-
-                        let el = activeVehicles.get(key);
-                        if (!el) {
-                            el = document.createElement('div');
-                            el.className = `vehicle ${route.color}`;
-                            
-                            const tooltip = `
-                                <div class="vehicle-tooltip">
-                                    <strong>Micro de las ${h}:00</strong>
-                                    <div>Ruta: ${route.name}</div>
-                                    <div>Salida: ${formatTime(depMin)}</div>
-                                    <div>Llegada: ${formatTime(arrivalMin)}</div>
-                                </div>
-                            `;
-                            el.innerHTML = `<div class="vehicle-dot"></div>${tooltip}`;
-                            liveContainer.appendChild(el);
-                            activeVehicles.set(key, el);
-                        }
-                        
-                        el.style.left = `${pos.x}%`;
-                        el.style.top = `${pos.y}%`;
-                    }
-                });
-            }
-        }
-
-        activeVehicles.forEach((el, key) => {
-            if (!currentlyActiveKeys.has(key)) {
-                el.remove();
-                activeVehicles.delete(key);
-            }
-        });
-    }
-    
-    setInterval(updateLiveRadar, 1000);
-    updateLiveRadar();
-
-    // ==========================================
-    // 2. SIMULACIÓN INFINITA (CON CONTROL DE VELOCIDAD)
-    // ==========================================
     const simContainer = document.getElementById('sim-vehicles');
     const simClock = document.getElementById('sim-clock');
     const speedSlider = document.getElementById('speed-slider');
-    const simVehicles = new Map(); 
-    
-    let simTime = 420; // 7:00 AM
-    let simSpeed = 1; // Multiplicador base
-
-    // Actualizar velocidad cuando el usuario mueve el slider
-    speedSlider.addEventListener('input', (e) => {
-        simSpeed = parseFloat(e.target.value);
-    });
-
-    function updateSimulation() {
-        // El avance del tiempo depende de la velocidad seleccionada
-        simTime += (1 * simSpeed); 
-        
-        if (simTime > 1020) simTime = 420; // Loop a las 5:00 PM
-
-        const h = Math.floor(simTime / 60);
-        const m = Math.floor(simTime % 60);
-        simClock.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
-
-        const currentlyActive = new Set();
-
-        for (let hr = 7; hr <= 15; hr++) {
-            const depMin = hr * 60;
-            routes.forEach(route => {
-                if (simTime >= depMin && simTime <= depMin + route.duration) {
-                    const key = `${hr}-${route.id}`;
-                    currentlyActive.add(key);
-                    
-                    const progress = (simTime - depMin) / route.duration;
-                    const pos = getPositionOnPath(route.path, progress);
-
-                    let el = simVehicles.get(key);
-                    if (!el) {
-                        el = document.createElement('div');
-                        el.className = `vehicle ${route.color}`;
-                        el.innerHTML = `<div class="vehicle-dot"></div>`;
-                        simContainer.appendChild(el);
-                        simVehicles.set(key, el);
-                    }
-                    
-                    el.style.left = `${pos.x}%`;
-                    el.style.top = `${pos.y}%`;
-                }
-            });
-        }
-
-        simVehicles.forEach((el, key) => {
-            if (!currentlyActive.has(key)) {
-                el.remove();
-                simVehicles.delete(key);
+    const simVehicles = new Map();
+    let simTime = 420, simSpeed = 5, paused = false, lastFrame = 0;
+    if (speedSlider) speedSlider.addEventListener('input', e => simSpeed = Number(e.target.value));
+    const toggle = document.getElementById('sim-toggle');
+    if(toggle) toggle.addEventListener('click',()=>{paused=!paused;toggle.textContent=paused?'Continuar':'Pausar'});
+    const reset = document.getElementById('sim-reset');
+    if(reset) reset.addEventListener('click',()=>{simTime=420;paused=false;if(toggle)toggle.textContent='Pausar'});
+    function render(container, time) {
+        if(!container)return; container.innerHTML='';
+        routes.forEach(route=>{
+            for(let dep=420+route.offset;dep<=900;dep+=60){
+                const arrival=dep+route.duration;
+                if(time<dep || time>arrival)continue;
+                const progress=(time-dep)/route.duration, pos=getPositionOnPath(route.path,progress);
+                const el=document.createElement('div');el.className=`vehicle ${route.color}`;
+                el.style.left=pos.x+'%';el.style.top=pos.y+'%';
+                el.innerHTML=`<div class="vehicle-dot"></div><div class="vehicle-tooltip"><strong>${route.name}</strong><div>Salida: ${formatTime(dep)}</div><div>Llegada: ${formatTime(arrival)}</div></div>`;
+                container.appendChild(el);
             }
         });
-
-        requestAnimationFrame(updateSimulation);
     }
-    
-    requestAnimationFrame(updateSimulation);
+    function liveUpdate(){const now=new Date();render(liveContainer,now.getHours()*60+now.getMinutes());setTimeout(liveUpdate,15000);}
+    liveUpdate();
+    function frame(ts){if(!lastFrame)lastFrame=ts;const delta=(ts-lastFrame)/1000;lastFrame=ts;
+        if(!paused){simTime+=delta*simSpeed;if(simTime>960)simTime=420;}
+        if(simClock){let h=Math.floor(simTime/60),m=Math.floor(simTime%60);simClock.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;}
+        render(simContainer,simTime);requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
 });
 </script>
 </body>
